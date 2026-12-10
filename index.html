@@ -208,7 +208,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .strip{background:#0a0a0a;padding:clamp(14px,2vw,22px) 0;overflow:hidden}
 .strip .sr{display:flex;width:max-content;animation:sr 80s linear infinite}
 .strip .sr>div{display:flex;gap:10px;padding-right:10px}
-.strip.rev .sr{animation-direction:reverse}
+.strip.back .sr{animation-direction:reverse}
 .strip:hover .sr{animation-play-state:paused}
 .strip button{flex:none;border:0;padding:0;margin:0;background:#222;cursor:zoom-in;height:clamp(150px,22vw,260px);aspect-ratio:3/4;overflow:hidden;border-radius:6px}
 .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
@@ -315,7 +315,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 
 
 
-<div class="strip rev" id="strip2" role="region" aria-label="More photos"></div>
+<div class="strip back" id="strip2" role="region" aria-label="More photos"></div>
 
 <style>
 .faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
