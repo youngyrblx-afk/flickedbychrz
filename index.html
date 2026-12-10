@@ -62,6 +62,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .nav ul{margin-left:auto}
 @media(max-width:640px){.nav .wrap{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding-block:10px}.nav ul{grid-column:1/-1;order:3;margin:0;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}.nav ul a{padding:6px 0;white-space:nowrap;font-size:14px}.nav .book{padding:8px 14px;font-size:14px}}
 .nav .book:hover{background:var(--acc);color:#fff}
+@media(max-width:640px){.nav{position:fixed;left:0;right:0;top:0}body{padding-top:var(--navh,96px)}.nav ul{max-height:44px;transition:max-height .28s ease,opacity .2s ease}.nav .wrap{transition:row-gap .28s ease}.nav.tuck ul{max-height:0;opacity:0;pointer-events:none}.nav.tuck .wrap{row-gap:0}}
 </style>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top">flickedbychrz<b>.</b></a>
@@ -89,7 +90,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .mark{display:inline-block;margin:0;font-family:Unbounded,"Archivo Black","Arial Black",sans-serif;font-weight:800;font-size:120px;line-height:1.1;letter-spacing:-.04em;color:#fff;white-space:nowrap;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mark .ch{display:inline-block;backface-visibility:visible}
 .mark br{display:none}
-@media(max-width:600px){.mark br{display:inline}.mark{text-align:center;line-height:.98}}
+@media(max-width:600px){.mark br{display:inline}.mark{text-align:center;line-height:.96;letter-spacing:-.06em}}
 .mark.go .ch{animation:spin 1.15s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i)*60ms)}
 @keyframes spin{from{transform:perspective(700px) rotateY(-540deg) translateY(.18em) scale(.7);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
 .lens{opacity:0;transition:opacity .45s ease}
@@ -171,18 +172,35 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </div></section>
 
 <style>
-.teams{padding-top:0}
+.teams{background:var(--soft)}
 .teams h2{font-size:clamp(22px,2.8vw,30px)}
-.teams ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.teams li{border:1px solid var(--rule);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px;background:var(--bg)}
-.teams li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:1px}
+.teams ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);counter-reset:tm}
+.teams li{display:flex;align-items:baseline;gap:14px;padding:15px 2px;border-bottom:1px solid var(--rule);font-weight:600;font-size:17px;line-height:1.3;counter-increment:tm}
+.teams li::before{content:counter(tm,decimal-leading-zero);font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:13px;color:var(--acc);flex:none;width:2em}
+.teams li:nth-child(-n+2){border-top:1px solid var(--rule)}
+@media(max-width:700px){.teams ul{grid-template-columns:1fr}.teams li:nth-child(2){border-top:0}}
 </style>
 <section class="band teams" id="teams"><div class="wrap">
   <h2>Teams Chris has shot<span class="pd">.</span></h2>
-  <ul><li>Nutley High School Varsity Soccer</li><li>Becton Regional JV Soccer 2025–26</li><li>The Football Academy NJ</li><li>Seton Hall Prep Freshman Baseball 2025–26</li><li>Don Bosco Freshman Baseball 2025–26</li><li>TSF Academy</li><li>Kearny Thistle United</li><li>World Class FC</li></ul>
+  <ul><li>Nutley High School Varsity Soccer</li><li><span>Becton Regional JV Soccer <span style="white-space:nowrap">2025–26</span></span></li><li>The Football Academy NJ</li><li><span>Seton Hall Prep Freshman Baseball <span style="white-space:nowrap">2025–26</span></span></li><li><span>Don Bosco Freshman Baseball <span style="white-space:nowrap">2025–26</span></span></li><li>TSF Academy</li><li>Kearny Thistle United</li><li>World Class FC</li></ul>
 </div></section>
 
 
+
+<style>
+.strip{background:#0a0a0a;padding:clamp(14px,2vw,22px) 0;overflow:hidden}
+.strip .sr{display:flex;width:max-content;animation:sr 80s linear infinite}
+.strip .sr>div{display:flex;gap:10px;padding-right:10px}
+.strip.rev .sr{animation-direction:reverse}
+.strip:hover .sr{animation-play-state:paused}
+.strip button{flex:none;border:0;padding:0;margin:0;background:#222;cursor:zoom-in;height:clamp(150px,22vw,260px);aspect-ratio:3/4;overflow:hidden;border-radius:6px}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.strip button:hover img{transform:scale(1.05)}
+.strip button:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+@keyframes sr{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}.strip .sr{animation:none}}
+</style>
+<div class="strip" id="strip1" role="region" aria-label="More photos"></div>
 
 <style>
 .how .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:28px}
@@ -211,15 +229,23 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .subhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
 .subhead h3{font-size:clamp(24px,3vw,30px)}
 .subhead p{margin:0;color:var(--mute);font-size:15px}
-.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6em,1fr));gap:8px}
-.ind div{border:1px solid var(--rule);padding:14px 12px}
-.ind b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-size:21px;line-height:1.2;white-space:nowrap;margin-bottom:4px}
+#pricing{background:var(--soft)}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.ind div{border:1px solid var(--rule);border-radius:12px;padding:16px 14px;background:var(--bg)}
+.ind b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-size:24px;line-height:1.15;white-space:nowrap;margin-bottom:4px;letter-spacing:-.03em}
 .ind span{font-size:14px;color:var(--mute)}
+.ind span small{display:block;font-size:12px;color:var(--acc);font-weight:600}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.plan{border:1px solid var(--rule);padding:20px;display:flex;flex-direction:column;gap:10px}
+.plan{border:1px solid var(--rule);border-radius:14px;background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:8px}
+.plan .ph{margin:4px 0 0;font-size:16px;font-weight:600}
+.plan .ph small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.plan .pp{margin:0 0 6px;font-size:14px;color:var(--mute);flex:1}
+.plan .btn{align-self:stretch;text-align:center;justify-content:center}
+.note{margin:14px 0 0;font-size:15px;color:var(--mute);max-width:70ch}
+.note b{color:var(--ink);font-weight:600}
 .plan.feat{border:2px solid var(--ink)}
 .plan h4{margin:0;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em}
-.price{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:34px;line-height:1;white-space:nowrap;letter-spacing:-.03em}
+.price{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(32px,3.4vw,40px);line-height:1;white-space:nowrap;letter-spacing:-.03em}
 .plan dl{margin:0;flex:1}
 .plan dl div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
 .plan dt{color:var(--mute)}
@@ -227,7 +253,19 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .flag{align-self:flex-start;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
 .fine{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:70ch}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.plans{grid-template-columns:1fr}}
+@media(max-width:560px){
+.ind{grid-template-columns:1fr;gap:0;border:1px solid var(--rule);border-radius:14px;background:var(--bg);overflow:hidden}
+.ind div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px;border:0;border-radius:0;border-top:1px solid var(--rule);padding:14px 16px;background:none}
+.ind div:first-child{border-top:0}
+.ind b{font-size:22px;margin:0}
+.ind span{font-size:16px;color:var(--ink);font-weight:500}
+.plans{gap:10px}
+.plan{padding:16px 14px;gap:6px}
+.plan h4{font-size:14px}
+.price{font-size:32px}
+.plan .ph{font-size:15px}
+.plan .btn{padding:10px 8px;font-size:14px}
+.subhead p{font-size:14px}}
 </style>
 <section class="band" id="pricing"><div class="wrap">
   <h2>Pricing<span class="pd">.</span></h2>
@@ -241,8 +279,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   <div class="sub">
     <div class="subhead"><h3>Team packages</h3><p>Per-player prices based on a team of 15</p></div>
     <div class="plans" id="plans"></div>
-    <p class="fine">Team photos are shared across the whole team, not guaranteed equally to each player. Per-player amounts are estimates, rounded to the nearest cent. Need more photos than a package? Build a custom team order at $0.85 a photo when you book.</p>
-    <p class="fine">Want to pick your own photos instead of Chris choosing the best ones? Add it for $3 when you book.</p>
+    <p class="note">Photos are shared by the whole team. Need more? Any amount works at $0.85 a photo. <b>Want to pick your own photos? +$3.</b></p>
   </div>
 
   <div class="sub">
@@ -254,12 +291,14 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
       <div><b>$15</b><span>35 to 50 miles</span></div>
       <div><b>Quote</b><span>Over 50 miles</span></div>
     </div>
-    <p class="fine">Worked out automatically from your game location when you book, using real driving distance. Over 50 miles, Chris sends you a custom quote.</p>
+    <p class="note">Worked out automatically from your game location when you book.</p>
   </div>
 
 </div></section>
 
 
+
+<div class="strip rev" id="strip2" role="region" aria-label="More photos"></div>
 
 <style>
 .faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -427,7 +466,6 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
     <h2>Book a shoot<span class="pd">.</span></h2>
     <p class="lead">Four quick steps. Pick individual or team photos, see your price right away, and book. Your booking goes straight to Chris.</p>
     <dl>
-      <dt>Follow</dt><dd style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:4px"><a class="soc" href="https://www.instagram.com/flickedbychrz/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@flickedbychrz</span></a><a class="soc" href="https://www.tiktok.com/@flickedbychrz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v6.1c0 4.6-4.9 6.9-8.1 4.4-2.2-1.7-2.4-5.2-.3-7.1 1.2-1.1 2.8-1.5 4.4-1.2v3.2c-.6-.2-1.3-.2-1.8.1-1.1.6-1.2 2.3-.2 3 1.2.9 3 .1 3-1.6V3h3z"/></svg><span>@flickedbychrz</span></a></dd>
       <dt>Rather just message?</dt><dd><a class="btn dmbtn" href="https://ig.me/m/flickedbychrz">Message on Instagram</a></dd>
     </dl>
   </div>
@@ -571,7 +609,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .kit div{border-top:1.5px solid var(--ink);padding-top:10px}
 .kit b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-size:20px}
 .kit span{font-size:14px;color:var(--mute)}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.portrait{aspect-ratio:4/3}}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.portrait{aspect-ratio:933/1400;max-width:440px;width:100%;margin-inline:auto;border-radius:14px}}
 </style>
 <section class="band about" id="about"><div class="wrap">
   <div class="portrait"><img src="photos/me.jpg" alt="Flickedbychrz on the sideline with camera raised" loading="lazy" style="object-position:50% 45%"></div>
@@ -673,7 +711,7 @@ function fit(){
   const W=ST.clientWidth,H=ST.clientHeight;
   WD.style.transform='none';
   MK.style.fontSize='200px';
-  let F=200*W*0.9/MK.scrollWidth;F=Math.min(F,H*0.42);
+  let F=200*W*(W<=600?0.97:0.9)/MK.scrollWidth;F=Math.min(F,H*0.42);
   MK.style.fontSize=F+'px';
   const pad=Math.ceil(F*0.3),cw=Math.ceil(F*1.2),ch=Math.ceil(F*1.6),base=F*1.2;
   const c=document.createElement('canvas');c.width=cw;c.height=ch;
@@ -815,14 +853,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!win.hidden){closeW
 const RATE=85;
 const money=c=>'$'+(c/100).toFixed(2);
 const IND=[12,15,20,30,50];
-$('#ind').innerHTML=IND.map(n=>`<div><b>${money(n*RATE)}</b><span>${n} photos${n===12?' (smallest order)':''}</span></div>`).join('');
+$('#ind').innerHTML=IND.map(n=>`<div><b>${money(n*RATE)}</b><span>${n} photos${n===12?'<small>Smallest order</small>':''}</span></div>`).join('');
 const PLANS=[
   {n:'Small Team',p:25,ph:40},
   {n:'Standard Team',p:40,ph:75},
   {n:'Full Team',p:60,ph:120},
   {n:'Season Collection',p:100,ph:200,season:1}
 ];
-$('#plans').innerHTML=PLANS.map(p=>`<div class="plan"><h4>${p.n}</h4><div class="price">$${p.p}</div><dl><div><dt>Photos included</dt><dd>up to ${p.ph}${p.season?' across the season':''}</dd></div><div><dt>Per player (15)</dt><dd>${money(Math.round(p.p*100/15))}</dd></div></dl><a class="btn ghost" href="#contact" data-pkg="${p.n}">Book ${p.n}</a></div>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>`<div class="plan"><h4>${p.n}</h4><div class="price">$${p.p}</div><p class="ph">Up to ${p.ph} photos${p.season?'<small>across the season</small>':''}</p><p class="pp">About ${money(Math.round(p.p*100/15))} per player</p><a class="btn ghost" href="#contact" data-pkg="${p.n}" aria-label="Book ${p.n}">Book</a></div>`).join('');
 
 
 /* ---------- booking wizard ---------- */
@@ -1061,6 +1099,18 @@ paint();
 
 $('#yr').textContent=new Date().getFullYear();
 reveal('.band h2, .portrait, .about p, .step3, .ind div, .plan, .teams li, .faq details, .wiz, .fmark');
+(function(){
+  const mk=(el,list)=>{if(!el)return;const one=list.map(p=>`<button type="button" data-f="${p.f}" aria-label="Open photo: ${p.t}"><img src="photos/${p.f}.jpg" alt="" loading="lazy" decoding="async"></button>`).join('');
+    el.innerHTML=`<div class="sr"><div>${one}</div><div aria-hidden="true">${one.replace(/<button /g,'<button tabindex="-1" ')}</div></div>`;
+    el.addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;const p=PHOTOS.find(x=>x.f===b.dataset.f);cur=p.s;view=PHOTOS.filter(x=>x.s===cur);openLb(view.findIndex(x=>x.f===p.f));});};
+  mk($('#strip1'),PHOTOS.slice(0,9));
+  mk($('#strip2'),PHOTOS.slice(9));
+  const nav=document.querySelector('.nav');let ly=scrollY;
+  const nh=()=>{if(!nav.classList.contains('tuck'))document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');};nh();addEventListener('resize',nh);if(document.fonts)document.fonts.ready.then(nh);
+  addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<8)return;if(d>0&&y>120)nav.classList.add('tuck');else if(d<0)nav.classList.remove('tuck');ly=y;},{passive:true});
+  nav.addEventListener('focusin',()=>nav.classList.remove('tuck'));
+})();
+
 setTimeout(()=>document.querySelectorAll('.r:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),1500);
 }
 </script>
