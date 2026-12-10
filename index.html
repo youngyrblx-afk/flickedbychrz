@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flickedbychrz | Sports photography</title>
+<meta name="description" content="Soccer and baseball game-day photography by Flickedbychrz. See the work, check prices and book a shoot.">
+<meta property="og:title" content="Flickedbychrz">
+<meta property="og:description" content="Learned first, won later. Soccer and baseball photography. Book a shoot.">
+<meta property="og:image" content="photos/p18.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but hushed: a white gallery where the action shots do the talking
+   IDEA a photographer's contact sheet: frame numbers, thin rules, one grease-pencil orange mark
+   PICTURE a full-width action frame under the name, then a grid of frames
+   COLOUR pure white, near-black ink, warm grey rules, orange #ff4a1c accent
+   TYPE Unbounded 800 (wide streetwear display) + Inter
+   LAYOUT full-screen black intro: wordmark, scroll zooms through the hole of the b into flashing photos; white sections below */
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--rule:light-dark(#e6e4e0,#2a2a2a);--soft:light-dark(#f6f5f3,#181818);--acc:#ff4a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.2vw,46px)}
+.pd{color:var(--acc)}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--mute)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:#fff}
+.rv .r{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv .r.in{opacity:1;transform:none}
+.soc{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}
+.soc svg{width:20px;height:20px;flex:none}
+.soc:hover{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><textarea name="notes"></textarea><input name="bot-field"></form>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.92);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.03em}
+.logo b{color:var(--acc)}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;display:inline-block}
+.nav ul a:hover{color:var(--acc)}
+.nav .book{background:#fff;color:#0a0a0a;padding:10px 16px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.nav ul{margin-left:auto}
+@media(max-width:640px){.nav .wrap{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding-block:10px}.nav ul{grid-column:1/-1;order:3;margin:0;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}.nav ul a{padding:6px 0;white-space:nowrap;font-size:14px}.nav .book{padding:8px 14px;font-size:14px}}
+.nav .book:hover{background:var(--acc);color:#fff}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top">flickedbychrz<b>.</b></a>
+  <ul>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="book">Book a shoot</a>
+</div></nav>
+
+<style>
+.intro{position:relative;height:calc(100svh + 230vh);background:#000;color:#fff}
+.intro.still{height:100svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.lens{position:absolute;inset:0;clip-path:ellipse(0 0 at 50% 50%)}
+.lens .box{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.words.moving{will-change:transform}
+.lens img{width:100%;height:100%;object-fit:cover;display:block}
+.lens::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 60%);opacity:var(--ov,0)}
+.words{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.words>div{display:flex;flex-direction:column;align-items:center;gap:14px}
+.mark{display:inline-block;margin:0;font-family:Unbounded,"Archivo Black","Arial Black",sans-serif;font-weight:800;font-size:120px;line-height:1.1;letter-spacing:-.04em;color:#fff;white-space:nowrap;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mark .ch{display:inline-block;backface-visibility:visible}
+.mark br{display:none}
+@media(max-width:600px){.mark br{display:inline}.mark{text-align:center;line-height:.98}}
+.mark.go .ch{animation:spin 1.15s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes spin{from{transform:perspective(700px) rotateY(-540deg) translateY(.18em) scale(.7);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+.lens{opacity:0;transition:opacity .45s ease}
+.lens.show{opacity:1}
+#base{display:inline-block;width:0;height:0;vertical-align:baseline}
+.tagline{margin:0;font-size:clamp(16px,2vw,22px);font-weight:500;color:rgba(255,255,255,.82);text-align:center;padding:0 16px;opacity:0;animation:capin .8s ease 1.3s forwards}
+.tagline .dot{font-size:2.3em;margin-left:1px;line-height:0;color:var(--acc);font-weight:800}
+@keyframes capin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,16px) clamp(28px,6vh,64px);opacity:0;pointer-events:none}
+.ov.on{pointer-events:auto}
+.ov .wrap{display:grid;gap:14px}
+.ov h2{font-size:clamp(30px,5.4vw,66px);letter-spacing:-.03em;color:#fff}
+.ov h2 span{color:var(--acc)}
+.ov p{margin:0;max-width:44ch;font-size:17px;color:rgba(255,255,255,.88)}
+.ov .row{display:flex;flex-wrap:wrap;gap:10px}
+.ov .btn{background:#fff;border-color:#fff;color:#0a0a0a}
+.ov .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.ov .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.follow{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+.follow .soc{color:#fff}
+.follow .soc:hover{color:var(--acc)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.7)}
+.hint i{width:1.5px;height:34px;background:linear-gradient(#fff,transparent);animation:drip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.still .hint{display:none}
+.still .mark.go .ch,.still .tagline{animation:none;opacity:1}
+.still .lens{opacity:1}
+</style>
+<header class="intro" id="top">
+  <div class="stage">
+    <div class="lens"><div class="box"><img id="lensImg" src="photos/p18.jpg" alt="Flickedbychrz photos flashing by: soccer and baseball game-day shots"></div></div>
+    <div class="words"><div><h1 class="mark go" id="mark" aria-label="Flickedbychrz" title="Tap to spin"><span class="ch" style="--i:0">F</span><span class="ch" style="--i:1">l</span><span class="ch" style="--i:2">i</span><span class="ch" style="--i:3">c</span><span class="ch" style="--i:4">k</span><span class="ch" style="--i:5">e</span><span class="ch" style="--i:6">d</span><br><i id="base"></i><span class="ch" id="bee" style="--i:7">b</span><span class="ch" style="--i:8">y</span><span class="ch" style="--i:9">c</span><span class="ch" style="--i:10">h</span><span class="ch" style="--i:11">r</span><span class="ch" style="--i:12">z</span></h1><p class="tagline">Learned first, won later<span class="dot">.</span></p></div></div>
+    <div class="ov"><div class="wrap">
+      <h2>From the sideline<span>.</span></h2>
+      <p>Soccer and baseball game days, team seasons and media days, shot fast and delivered sharp.</p>
+      <div class="row"><a class="btn" href="#contact">Book a shoot</a><a class="btn ghost" href="#gallery">See the work</a></div>
+      <div class="follow"><a class="soc" href="https://www.instagram.com/flickedbychrz/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@flickedbychrz</span></a><a class="soc" href="https://www.tiktok.com/@flickedbychrz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v6.1c0 4.6-4.9 6.9-8.1 4.4-2.2-1.7-2.4-5.2-.3-7.1 1.2-1.1 2.8-1.5 4.4-1.2v3.2c-.6-.2-1.3-.2-1.8.1-1.1.6-1.2 2.3-.2 3 1.2.9 3 .1 3-1.6V3h3z"/></svg><span>@flickedbychrz</span></a></div>
+    </div></div>
+    <div class="hint" aria-hidden="true"><span>Scroll into the lens</span><i></i></div>
+  </div>
+</header>
+
+<style>
+.tick{background:var(--acc);color:#fff;overflow:hidden;padding:14px 0;white-space:nowrap;border-block:1px solid rgba(0,0,0,.08)}
+.tk{display:flex;width:max-content;animation:tk 30s linear infinite}
+.tk>div{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(15px,1.9vw,21px);letter-spacing:-.02em}
+.tk i{font-style:normal;font-size:.8em;opacity:.85}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div class="tk"><div><span>Soccer</span><i>✦</i><span>Baseball</span><i>✦</i><span>Basketball soon</span><i>✦</i><span>Learned first, won later</span><i>✦</i><span>Book your game</span><i>✦</i></div><div><span>Soccer</span><i>✦</i><span>Baseball</span><i>✦</i><span>Basketball soon</span><i>✦</i><span>Learned first, won later</span><i>✦</i><span>Book your game</span><i>✦</i></div></div></div>
+
+<style>
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px)}
+.ghead p{margin:6px 0 0;color:var(--mute);font-size:17px}
+.cat .go{display:inline-flex;align-items:center;gap:6px}
+.cat .go svg{width:14px;height:14px;transition:transform .3s}
+.cat:hover .go svg{transform:translateX(3px)}
+.cat{all:unset;box-sizing:border-box;position:relative;aspect-ratio:3/4.6;overflow:hidden;border-radius:14px;cursor:pointer;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(10px,2vw,22px);transition:transform .35s ease,box-shadow .35s ease}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,0) 55%)}
+.cat:hover{transform:translateY(-4px);box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.cat:hover img{transform:scale(1.07)}
+.rv .cat.r.in:hover{transform:translateY(-4px)}
+.cat:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cat b,.cat span{position:relative;z-index:1}
+.cat b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(12px,3.1vw,34px);letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere}
+.cat span{font-size:clamp(12px,1.3vw,15px);opacity:.85;margin-top:6px}
+.cat.soon{background:radial-gradient(circle at 50% 36%,#3a1a08,#0b0b0b 72%)}
+.cat.soon svg{position:absolute;left:21%;top:16%;width:58%;animation:bounce 1.8s ease-in-out infinite}
+.cat .badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin:0;opacity:1}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9%)}}
+</style>
+<section class="band" id="gallery"><div class="wrap">
+  <div class="ghead">
+    <div><h2>Gallery<span class="pd">.</span></h2><p>Pick a sport. Tap a card to flip through the shots.</p></div>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Choose a sport"></div>
+</div></section>
+
+
+
+<style>
+.how .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:28px}
+.step3{border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:10px;transition:border-color .3s,transform .3s}
+.step3:hover{border-color:var(--acc);transform:translateY(-3px)}
+.step3 .ico{width:52px;height:52px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.step3 .ico svg{width:26px;height:26px}
+.step3:nth-child(2) .ico{background:var(--acc);color:#fff}
+.step3 h3{font-size:clamp(18px,1.8vw,21px);margin-top:6px}
+.step3 p{margin:0;color:var(--mute)}
+@media(max-width:760px){.how .steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+  <h2>How it works<span class="pd">.</span></h2>
+  <div class="steps">
+    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Pick your game</h3><p>Choose a package below or build your own team package, then send me the date.</p></div>
+    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>I shoot from the sideline</h3><p>Warmups, big plays, celebrations and the walk off the field. The moments players want to keep.</p></div>
+    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/><path d="M9 9l2 2 4-4"/></svg></div><h3>You get photos to post</h3><p>Edited the way I'd want my own photos to look, ready for Instagram, TikTok and the group chat.</p></div>
+  </div>
+</div></section>
+
+<style>
+.sub{margin-top:clamp(36px,5vw,60px)}
+.subhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.subhead h3{font-size:clamp(24px,3vw,30px)}
+.subhead p{margin:0;color:var(--mute);font-size:15px}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6em,1fr));gap:8px}
+.ind div{border:1px solid var(--rule);padding:14px 12px}
+.ind b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-size:21px;line-height:1.2;white-space:nowrap;margin-bottom:4px}
+.ind span{font-size:14px;color:var(--mute)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.plan{border:1px solid var(--rule);padding:20px;display:flex;flex-direction:column;gap:10px}
+.plan.feat{border:2px solid var(--ink)}
+.plan h4{margin:0;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.price{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:34px;line-height:1;white-space:nowrap;letter-spacing:-.03em}
+.plan dl{margin:0;flex:1}
+.plan dl div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.plan dt{color:var(--mute)}
+.plan dd{margin:0;font-weight:600;white-space:nowrap}
+.flag{align-self:flex-start;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.fine{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:70ch}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pricing"><div class="wrap">
+  <h2>Pricing<span class="pd">.</span></h2>
+  <p style="font-size:17px;margin:8px 0 0">Every photo is $0.85. Buy a few, grab a team package, or build your own below.</p>
+
+  <div class="sub">
+    <div class="subhead"><h3>Individual photos</h3><p>$0.85 each</p></div>
+    <div class="ind" id="ind"></div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><h3>Team packages</h3><p>Per-player prices based on a team of 15</p></div>
+    <div class="plans" id="plans"></div>
+    <p class="fine">Team photos are shared across the whole team, not guaranteed equally to each player. Per-player amounts are estimates, rounded to the nearest cent.</p>
+  </div>
+
+</div></section>
+
+<style>
+.calc{background:var(--soft)}
+.calc-box{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
+.ctl{display:flex;flex-direction:column;gap:28px}
+.ctl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.ctl-h label,.ctl-h span{font-weight:600;font-size:17px}
+.ctl-h output{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:26px;line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--ink) var(--p,40%),var(--rule) var(--p,40%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--rule)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.range-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.chips button,.seg button{min-height:44px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-weight:600}
+.chips button:hover,.seg button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:var(--mute)}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);font-size:22px;line-height:1;cursor:pointer}
+.step button:hover{border-color:var(--ink)}
+.step input{width:4.5em;min-height:44px;text-align:center;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg-note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.res{background:var(--ink);color:var(--bg);padding:24px;position:sticky;top:84px}
+.res small{font-size:15px;opacity:.75}
+.big{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(38px,5vw,56px);line-height:1;letter-spacing:-.03em;color:var(--acc);margin:4px 0 16px;white-space:nowrap}
+.res dl{margin:0 0 18px}
+.res dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+.res dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .sum{font-size:14px;opacity:.8;margin:0 0 16px}
+.res .btn{width:100%;margin-top:8px}
+.res .go{background:var(--acc);border-color:var(--acc);color:#fff}
+.res .go:hover{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+.res .rs{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.res .rs:hover{background:var(--bg);color:var(--ink)}
+@media(max-width:800px){.calc-box{grid-template-columns:1fr}.res{position:static}}
+@media(max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band calc" id="calculator"><div class="wrap">
+  <h2>Build your team package<span class="pd">.</span></h2>
+  <p style="font-size:17px;margin:8px 0 0">Pick your team size and how many photos each player wants. The price updates as you go.</p>
+  <div class="calc-box">
+    <div class="ctl">
+      <div>
+        <div class="ctl-h"><label for="kPlayers">Number of players</label><output id="oPlayers" for="kPlayers">15</output></div>
+        <input type="range" id="kPlayers" min="5" max="30" step="1" value="15">
+        <div class="range-ends"><span>5 players</span><span>30 players</span></div>
+      </div>
+      <div>
+        <div class="ctl-h"><span id="ppLbl">Photos per player</span><output id="oPer">5</output></div>
+        <div class="chips" id="chips" role="group" aria-labelledby="ppLbl"></div>
+        <div class="step"><button type="button" id="minus" aria-label="One fewer photo per player">−</button><input id="kPer" type="number" inputmode="numeric" min="1" max="100" value="5" aria-label="Photos per player"><button type="button" id="plus" aria-label="One more photo per player">+</button><span>or set your own</span></div>
+      </div>
+      <div>
+        <div class="ctl-h"><span id="covLbl">Coverage</span></div>
+        <div class="seg" id="seg" role="group" aria-labelledby="covLbl"></div>
+        <p class="seg-note">Coverage helps me plan the shoot. It doesn't change the per-photo price.</p>
+      </div>
+    </div>
+    <div class="res" aria-live="polite">
+      <small>Estimated team price</small>
+      <div class="big" id="rTotal">$63.75</div>
+      <dl>
+        <div><dt>Total photos</dt><dd id="rPhotos">75</dd></div>
+        <div><dt>Cost per player</dt><dd id="rPer">$4.25</dd></div>
+        <div><dt>Price per photo</dt><dd>$0.85</dd></div>
+        <div><dt>Coverage</dt><dd id="rCov">One game</dd></div>
+      </dl>
+      <p class="sum">This is an estimate. Final pricing may depend on availability, editing time and the coverage you request. Nothing is charged here.</p>
+      <button type="button" class="btn go" id="reqCalc">Request this package</button>
+      <button type="button" class="btn rs" id="reset">Reset calculator</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:#0f0f0f;color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.contact h2{font-size:clamp(32px,5vw,56px)}
+.contact .lead{font-size:17px;color:rgba(255,255,255,.82)}
+.contact dl{margin:24px 0 0}
+.contact dt{font-size:13px;color:rgba(255,255,255,.6)}
+.contact dd{margin:0 0 14px;font-weight:600}
+.contact dd .btn{margin-top:6px}
+.contact .soc{color:#fff}
+.dmbtn{background:var(--acc);border-color:var(--acc);color:#fff}
+.dmbtn:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+.wiz{background:#181818;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:22px;list-style:none;padding:0}
+.prog li{font-size:13px;color:rgba(255,255,255,.5);font-weight:600}
+.prog li::before{content:"";display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.14);margin-bottom:8px;transition:background .4s}
+.prog li.on{color:#fff}
+.prog li.on::before{background:var(--acc)}
+.pane{display:none;animation:paneIn .45s cubic-bezier(.2,.8,.2,1)}
+.pane.cur{display:grid;gap:16px}
+.pane.back{animation-name:paneBack}
+@keyframes paneIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes paneBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.pane h3{font-size:clamp(20px,2.4vw,26px)}
+.pane .sub2{margin:-8px 0 0;color:rgba(255,255,255,.6);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.lbl{font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+.f label small{font-weight:400;color:rgba(255,255,255,.5)}
+.f input,.f select,.f textarea{min-height:48px;padding:10px 14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#0f0f0f;color:#fff;width:100%}
+.f select option{color:#111}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);outline:none}
+.f.bad input{border-color:#ff8a6b}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid rgba(255,255,255,.16);border-radius:16px;padding:18px;display:grid;gap:6px;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:rgba(255,255,255,.45);transform:translateY(-2px)}
+.opt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.opt[aria-pressed=true]{border-color:var(--acc);background:rgba(255,74,28,.1)}
+.opt svg{width:30px;height:30px;color:var(--acc)}
+.opt b{font-family:Unbounded,"Arial Black",sans-serif;font-size:17px;letter-spacing:-.02em}
+.opt span{font-size:14px;color:rgba(255,255,255,.65)}
+.chipz{display:flex;flex-wrap:wrap;gap:8px}
+.chipz button{min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.chipz button:hover{border-color:#fff}
+.chipz button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}
+.stp{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.6);font-size:14px}
+.stp button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.stp button:hover{border-color:#fff}
+.stp input{width:4.6em;min-height:44px;text-align:center;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:#0f0f0f;color:#fff;font-weight:700}
+.wiz input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#fff var(--p,40%),rgba(255,255,255,.2) var(--p,40%))}
+.wiz input[type=range]::-moz-range-track{background:rgba(255,255,255,.2)}
+.wiz input[type=range]::-moz-range-progress{background:#fff}
+.wiz input[type=range]::-webkit-slider-thumb{background:#181818;border-color:#fff}
+.wiz input[type=range]::-moz-range-thumb{background:#181818;border-color:#fff}
+.row2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row2 output{font-family:Unbounded,"Arial Black",sans-serif;font-size:22px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.5)}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pk .opt{padding:14px}
+.pk .opt b{font-size:15px}
+.pk .opt i{font-style:normal;font-family:Unbounded,"Arial Black",sans-serif;font-size:20px;color:#fff}
+.tot{border-radius:16px;background:#0f0f0f;border:1px solid rgba(255,255,255,.1);padding:16px 18px;display:grid;gap:4px}
+.tot small{color:rgba(255,255,255,.6);font-size:14px}
+.tot .amt{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:1.05;color:var(--acc);letter-spacing:-.03em}
+.tot .det{font-size:14px;color:rgba(255,255,255,.75)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.nav2 .btn{min-width:120px}
+.wiz .btn{background:#fff;border-color:#fff;color:#0a0a0a}
+.wiz .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.wiz .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.wiz .btn.ghost:hover{border-color:#fff;background:transparent}
+.wiz .btn.big{background:var(--acc);border-color:var(--acc);color:#fff;min-height:54px;font-size:17px;padding:0 28px}
+.wiz .btn.big:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+.wiz .btn:disabled{opacity:.6;cursor:wait}
+.err2{color:#ff8a6b;font-size:14px;min-height:1.2em;margin:0}
+.rev{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.rev div{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;align-items:baseline}
+.rev dt{color:rgba(255,255,255,.55)}
+.rev dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.rev button{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:600}
+.rev button:hover{text-decoration:underline}
+.fine2{font-size:13px;color:rgba(255,255,255,.5);margin:0}
+.ok{display:none;text-align:center;padding:8px 0 4px;gap:14px;justify-items:center}
+.ok.cur{display:grid;animation:paneIn .8s ease}
+.ok.cur>*:not(.chk){opacity:0;animation:okUp .9s cubic-bezier(.2,.8,.2,1) forwards}
+.ok.cur>h3:not(.chk){animation-delay:2.1s}
+.ok.cur>.big1:not(.chk){animation-delay:2.6s}
+.ok.cur>.last:not(.chk){animation-delay:3.1s}
+.ok.cur>.row:not(.chk){animation-delay:3.5s}
+.ok.cur>#okNew:not(.chk){animation-delay:3.8s}
+@keyframes okUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chk{width:120px;height:120px;animation:chkIn .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes chkIn{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.chk circle{fill:none;stroke:var(--acc);stroke-width:5;stroke-dasharray:302;stroke-dashoffset:302;animation:draw 1.3s .4s cubic-bezier(.6,0,.3,1) forwards}
+.chk path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:draw .7s 1.55s cubic-bezier(.5,0,.2,1) forwards}
+.chk .burst{transform-origin:52px 52px;animation:pulse 1.4s 2.1s ease-out both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.ok h3{font-size:clamp(26px,4vw,38px)}
+.ok h3 span{color:var(--acc)}
+.ok .big1{font-size:19px;font-weight:600;margin:0}
+.ok .last{background:#0f0f0f;border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;max-width:30em;font-size:15px;color:rgba(255,255,255,.85);margin:0}
+.ok .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.two{grid-template-columns:1fr}.prog li{font-size:12px}.rev div{grid-template-columns:6.5em minmax(0,1fr) auto}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Book a shoot<span class="pd">.</span></h2>
+    <p class="lead">Four quick steps. Pick individual or team photos, see your price right away, and book. Your booking goes straight to Chris.</p>
+    <dl>
+      <dt>Follow</dt><dd style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:4px"><a class="soc" href="https://www.instagram.com/flickedbychrz/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@flickedbychrz</span></a><a class="soc" href="https://www.tiktok.com/@flickedbychrz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v6.1c0 4.6-4.9 6.9-8.1 4.4-2.2-1.7-2.4-5.2-.3-7.1 1.2-1.1 2.8-1.5 4.4-1.2v3.2c-.6-.2-1.3-.2-1.8.1-1.1.6-1.2 2.3-.2 3 1.2.9 3 .1 3-1.6V3h3z"/></svg><span>@flickedbychrz</span></a></dd>
+      <dt>Rather just message?</dt><dd><a class="btn dmbtn" href="https://ig.me/m/flickedbychrz">Message on Instagram</a></dd>
+    </dl>
+  </div>
+  <div class="wiz" id="wiz">
+    <ol class="prog" id="prog"><li class="on">You</li><li>Photos</li><li>Game</li><li>Review</li></ol>
+
+    <div class="pane cur" data-step="0">
+      <h3>First, you<span class="pd">.</span></h3>
+      <div class="two">
+        <div class="f" id="fName"><label for="bName">Name</label><input id="bName" autocomplete="name" placeholder="Your name"></div>
+        <div class="f" id="fCon"><label for="bCon">Email or phone</label><input id="bCon" autocomplete="email" placeholder="So Chris can reply"></div>
+      </div>
+      <div class="f"><label for="bIg">Instagram <small>(optional)</small></label><input id="bIg" placeholder="@yourhandle" autocapitalize="off"></div>
+      <span class="lbl" id="modeLbl">Who are the photos for?</span>
+      <div class="opts" role="group" aria-labelledby="modeLbl">
+        <button type="button" class="opt" data-mode="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>Individual</b><span>Photos of one player</span></button>
+        <button type="button" class="opt" data-mode="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c1-3.5 3.2-5.5 5.5-5.5s4.5 2 5.5 5.5M14 14.6c.8-.4 1.6-.6 2.5-.6 2 0 3.8 1.6 4.8 5"/></svg><b>Team</b><span>Photos for the whole team</span></button>
+      </div>
+      <p class="err2" id="err0" role="alert"></p>
+      <div class="nav2"><span></span><button type="button" class="btn" data-next>Next</button></div>
+    </div>
+
+    <div class="pane" data-step="1">
+      <div id="indBox">
+        <h3>How many photos<span class="pd">?</span></h3>
+        <p class="sub2">$0.85 a photo.</p>
+        <div style="display:grid;gap:14px;margin-top:16px">
+          <div class="chipz" id="indChips"></div>
+          <div class="stp"><button type="button" id="indMinus" aria-label="One fewer photo">−</button><input id="indN" type="number" inputmode="numeric" min="1" max="200" aria-label="Number of photos"><button type="button" id="indPlus" aria-label="One more photo">+</button><span>or any number</span></div>
+        </div>
+      </div>
+      <div id="teamBox">
+        <h3>Build the team order<span class="pd">.</span></h3>
+        <div style="display:grid;gap:16px;margin-top:14px">
+          <div><div class="row2"><label class="lbl" for="tPlayers">Players on the team</label><output id="tPlayersO">15</output></div>
+          <input type="range" id="tPlayers" min="5" max="30" step="1" value="15"><div class="ends"><span>5</span><span>30</span></div></div>
+          <div class="chipz" id="tKind" role="group" aria-label="Custom or package"><button type="button" data-k="custom">Custom</button><button type="button" data-k="pkg">Team package</button></div>
+          <div id="tCustom" style="display:grid;gap:12px">
+            <div class="row2"><span class="lbl">Photos per player</span><output id="tPerO">5</output></div>
+            <div class="chipz" id="tChips"></div>
+            <div class="stp"><button type="button" id="tMinus" aria-label="One fewer photo per player">−</button><input id="tPer" type="number" inputmode="numeric" min="1" max="100" aria-label="Photos per player"><button type="button" id="tPlus" aria-label="One more photo per player">+</button><span>or any number</span></div>
+          </div>
+          <div id="tPkg" class="pk" role="group" aria-label="Team packages"></div>
+        </div>
+      </div>
+      <div class="tot" aria-live="polite"><small id="totLbl">Your price</small><div class="amt" id="totAmt">$0.00</div><div class="det" id="totDet"></div></div>
+      <p class="err2" id="err1" role="alert"></p>
+      <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn" data-next>Next</button></div>
+    </div>
+
+    <div class="pane" data-step="2">
+      <h3>About the game<span class="pd">.</span></h3>
+      <div class="two">
+        <div class="f"><label for="bSport">Sport</label><select id="bSport"><option>Soccer</option><option>Baseball</option><option>Basketball</option><option>Other</option></select></div>
+        <div class="f"><label for="bDate">Date <small>(if you know it)</small></label><input id="bDate" type="date"></div>
+        <div class="f"><label for="bTeam">Team or school</label><input id="bTeam" placeholder="e.g. Nutley U16"></div>
+        <div class="f"><label for="bWhere">Field or town</label><input id="bWhere" placeholder="Where's the game?"></div>
+      </div>
+      <span class="lbl" id="covLbl2">Coverage</span>
+      <div class="chipz" id="bCov" role="group" aria-labelledby="covLbl2"><button type="button" data-c="One game">One game</button><button type="button" data-c="Multiple games">Multiple games</button><button type="button" data-c="Full season">Full season</button></div>
+      <div class="f"><label for="bNotes">Anything else? <small>(optional)</small></label><textarea id="bNotes" placeholder="Jersey number, positions, shots you want..."></textarea></div>
+      <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn" data-next>Review</button></div>
+    </div>
+
+    <div class="pane" data-step="3">
+      <h3>Look good<span class="pd">?</span></h3>
+      <dl class="rev" id="rev"></dl>
+      <div class="tot"><small>Final price</small><div class="amt" id="revAmt">$0.00</div><div class="det" id="revDet"></div></div>
+      <p class="fine2">Tapping Book it sends this to Chris. He confirms availability and the final price before anything is paid. Nothing is charged on this site.</p>
+      <p class="err2" id="err3" role="alert"></p>
+      <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn big" id="bookIt">Book it</button></div>
+    </div>
+
+    <div class="ok" id="ok">
+      <label class="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1" id="hapSw"></label>
+      <svg class="chk" viewBox="0 0 104 104" aria-hidden="true"><circle class="burst" cx="52" cy="52" r="40" fill="none" stroke="#ff4a1c" stroke-width="3"/><circle cx="52" cy="52" r="48" transform="rotate(-90 52 52)"/><path d="M32 54l13 13 27-29"/></svg>
+      <h3>Thank you, <span id="okName">you</span>!</h3>
+      <p class="big1">Chris will get back to you shortly.</p>
+      <p class="last" id="okLast">Your booking was sent. Keep an eye on your messages: Chris will reply using the contact you gave.</p>
+      <div class="row"><a class="btn ghost" id="okIg" href="https://ig.me/m/flickedbychrz">Follow up on Instagram</a></div>
+      <button type="button" class="btn ghost" id="okNew">Start a new booking</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.foot{border-top:1px solid rgba(255,255,255,.08);background:#0a0a0a;color:#fff;padding:clamp(48px,7vw,96px) max(5vw,16px) 28px;overflow:hidden}
+.fmark{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(38px,10.5vw,150px);letter-spacing:-.05em;line-height:.95;white-space:nowrap}
+.fmark span{color:var(--acc)}
+.fline{color:rgba(255,255,255,.7);margin:18px 0 28px;max-width:52ch}
+.frow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 28px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 22px}
+.flinks a{text-decoration:none;color:rgba(255,255,255,.8);font-weight:500}
+.flinks a:hover,.foot .soc:hover{color:var(--acc)}
+.foot .soc{color:#fff}
+.fcopy{margin:22px 0 0;font-size:13px;color:rgba(255,255,255,.45)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:56px 16px 24px}
+.lb.open{display:flex}
+.lb figure{margin:0;max-width:min(92vw,900px);width:100%;color:#fff}
+.lb .ph{display:flex;justify-content:center}
+.lb .ph img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:6px;animation:lbin .35s ease}
+@keyframes lbin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.lb .lbh{position:absolute;top:14px;left:16px;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:18px;color:#fff}
+.lb .lbh span{color:var(--acc)}
+.lb figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:14px}
+.lb button{position:absolute;min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.lb button:hover{background:var(--acc)}
+.lb .x{top:10px;right:10px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
+</style>
+<style>
+.about{background:var(--soft)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.portrait{aspect-ratio:4/5;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.about p{font-size:17px;max-width:62ch}
+.goal{font-weight:600;font-size:clamp(19px,2.2vw,23px);line-height:1.25;border-left:3px solid var(--acc);padding-left:16px}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:24px}
+.kit div{border-top:1.5px solid var(--ink);padding-top:10px}
+.kit b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-size:20px}
+.kit span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.portrait{aspect-ratio:4/3}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div class="portrait"><img src="photos/me.jpg" alt="Flickedbychrz on the sideline with camera raised" loading="lazy" style="object-position:50% 45%"></div>
+  <div>
+    <h2>About me<span class="pd">.</span></h2>
+    <p>I’m a young photographer with a passion for soccer and capturing the moments that make the game special. I got into photography because I wanted to create pictures that players would be excited to see and share.</p>
+    <p>The way I approach photography is by putting myself in the player’s shoes. I imagine how I would want my own pictures to look and use that as inspiration for the way I shoot and edit.</p>
+    <p>A big inspiration behind my photography is one of my former teammates, JKL Media. Seeing his work motivated me to start taking pictures myself. I hope to reach that same level one day and continue building my own style along the way.</p>
+    <p class="goal">My goal is to capture more than just a game. I want to give players photos that bring back memories, show their hard work, and make them proud of their performance.</p>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="fmark">Flickedbychrz<span>.</span></div>
+  <p class="fline">Learned first, won later. Soccer and baseball photography, basketball coming soon.</p>
+  <div class="frow"><span class="follow"><a class="soc" href="https://www.instagram.com/flickedbychrz/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@flickedbychrz</span></a><a class="soc" href="https://www.tiktok.com/@flickedbychrz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v6.1c0 4.6-4.9 6.9-8.1 4.4-2.2-1.7-2.4-5.2-.3-7.1 1.2-1.1 2.8-1.5 4.4-1.2v3.2c-.6-.2-1.3-.2-1.8.1-1.1.6-1.2 2.3-.2 3 1.2.9 3 .1 3-1.6V3h3z"/></svg><span>@flickedbychrz</span></a></span><span class="flinks"><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a><a href="#contact">Book a shoot</a><a href="#top">Back to top</a></span></div>
+  <p class="fcopy">© <span id="yr"></span> Flickedbychrz</p>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lbh" id="lbh"></div>
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <button class="pv" id="lbp" aria-label="Previous">‹</button>
+  <button class="nx" id="lbn" aria-label="Next">›</button>
+  <figure><div class="ph" id="lbph"></div><figcaption><b id="lbt"></b><span id="lbs"></span></figcaption></figure>
+</div>
+
+<style>
+.win{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.win[hidden]{display:none}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61}
+.wcard{position:relative;z-index:62;width:min(440px,100%);background:#0b0b0b;color:#fff;border-radius:24px;padding:30px 24px 22px;text-align:center;border:1px solid rgba(255,255,255,.14);animation:pop .7s cubic-bezier(.2,1.5,.4,1) both;overflow:hidden}
+.wcard::before{content:"";position:absolute;left:-20%;right:-20%;top:-35%;height:70%;background:radial-gradient(closest-side,rgba(255,74,28,.5),transparent);pointer-events:none}
+.wball{position:relative;width:110px;margin:0 auto 8px;animation:dunk 1s cubic-bezier(.3,1.6,.5,1) .1s both}
+.wkick{position:relative;margin:0;font-size:14px;color:var(--acc);font-weight:700}
+.win h3{position:relative;font-size:clamp(26px,7.4vw,34px);margin:6px 0 12px;line-height:1.08}
+.wsub{position:relative;margin:0 auto 16px;max-width:30ch;color:rgba(255,255,255,.86);font-size:17px}
+.wsub b{color:#fff}
+.wcode{position:relative;display:inline-grid;gap:2px;border:1.5px dashed rgba(255,255,255,.35);border-radius:14px;padding:10px 20px;margin-bottom:18px}
+.wcode span{font-size:12px;color:rgba(255,255,255,.6)}
+.wcode b{font-family:Unbounded,"Arial Black",sans-serif;font-size:22px;color:var(--acc)}
+.win .btn{position:relative;background:var(--acc);border-color:var(--acc);color:#fff;width:100%}
+.win .btn:hover{background:#fff;color:#0a0a0a;border-color:#fff}
+.wfine{position:relative;margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.55)}
+.wx{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+.wx:hover{background:var(--acc)}
+@keyframes pop{from{transform:scale(.45) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes dunk{0%{transform:translateY(-170px) scale(.6) rotate(-90deg)}65%{transform:translateY(6px) scale(1.08,.9)}100%{transform:none}}
+</style>
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winT" hidden>
+  <div class="wcard">
+    <button class="wx" id="wx" aria-label="Close">×</button>
+    <div class="wball"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="bgW" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff9a4d"/><stop offset=".6" stop-color="#ff5a1c"/><stop offset="1" stop-color="#b83a0e"/></radialGradient></defs><ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#000" opacity=".45"/><circle cx="50" cy="48" r="44" fill="url(#bgW)"/><g fill="none" stroke="#2a1206" stroke-width="2.6"><path d="M6 48h88"/><path d="M50 4v88"/><path d="M18 17c14 10 14 52 0 62"/><path d="M82 17c-14 10-14 52 0 62"/></g></svg></div>
+    <p class="wkick">Basketball surprise</p>
+    <h3 id="winT">You won a free shoot!</h3>
+    <p class="wsub">Send a screenshot of this to <b>@flickedbychrz</b> on Instagram for a free shoot.</p>
+    <div class="wcode"><span>Your code</span><b id="wcode">FBC</b><span id="wdate"></span></div>
+    <a class="btn" href="https://ig.me/m/flickedbychrz">Open Instagram</a>
+    <p class="wfine">First come, first served. One free basketball shoot.</p>
+  </div>
+</div>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<script>
+{
+const PHOTOS=[
+  {f:'p10',t:'Calling for it',s:'Soccer'},
+  {f:'p15',t:'Water break',s:'Soccer'},
+  {f:'p18',t:'Number nine',s:'Soccer'},
+  {f:'p17',t:'Under the lights',s:'Soccer'},
+  {f:'p14',t:"Captain's view",s:'Soccer'},
+  {f:'p08',t:'Back to the dugout',s:'Baseball'},
+  {f:'p11',t:'From the stands',s:'Soccer'},
+  {f:'p09',t:'Ball in hand',s:'Soccer'},
+  {f:'p13',t:'The celebration',s:'Soccer'},
+  {f:'p05',t:'Before the free kick',s:'Soccer'},
+  {f:'p06',t:'Holding the line',s:'Baseball'},
+  {f:'p02',t:'Watching the play',s:'Soccer'},
+  {f:'p01',t:'Rain game',s:'Soccer'},
+  {f:'p16',t:'Walking it off',s:'Soccer'},
+  {f:'p07',t:'Outfield watch',s:'Baseball'},
+  {f:'p04',t:'Between plays',s:'Soccer'},
+  {f:'p03',t:'Through the fence',s:'Soccer'},
+  {f:'p12',t:'On the sideline',s:'Soccer'}
+];
+
+let cur='Soccer',view=[],idx=0;
+const BALLSVG='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="bgB" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff9a4d"/><stop offset=".6" stop-color="#ff5a1c"/><stop offset="1" stop-color="#b83a0e"/></radialGradient></defs><ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#000" opacity=".45"/><circle cx="50" cy="48" r="44" fill="url(#bgB)"/><g fill="none" stroke="#2a1206" stroke-width="2.6"><path d="M6 48h88"/><path d="M50 4v88"/><path d="M18 17c14 10 14 52 0 62"/><path d="M82 17c-14 10-14 52 0 62"/></g></svg>';
+const motionOK=!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window;
+const io=motionOK?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'}):null;
+if(io)document.documentElement.classList.add('rv');
+function reveal(sel){if(!io)return;document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('r');el.style.transitionDelay=(i%3)*90+'ms';io.observe(el);});}
+const $=q=>document.querySelector(q);
+const IN=$('#top'),ST=IN.querySelector('.stage'),WD=IN.querySelector('.words'),MK=$('#mark'),LZ=IN.querySelector('.lens'),BX=IN.querySelector('.box'),IM=$('#lensImg'),OV=IN.querySelector('.ov'),HT=IN.querySelector('.hint');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM)IN.classList.add('still');
+let G=null,curE=0;
+function fit(){
+  const W=ST.clientWidth,H=ST.clientHeight;
+  WD.style.transform='none';
+  MK.style.fontSize='200px';
+  let F=200*W*0.9/MK.scrollWidth;F=Math.min(F,H*0.42);
+  MK.style.fontSize=F+'px';
+  const pad=Math.ceil(F*0.3),cw=Math.ceil(F*1.2),ch=Math.ceil(F*1.6),base=F*1.2;
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.font=getComputedStyle(MK).fontWeight+' '+F+'px '+getComputedStyle(MK).fontFamily;
+  x.fillStyle='#000';x.fillText('b',pad,base);
+  const d=x.getImageData(0,0,cw,ch).data,N=cw*ch,out=new Uint8Array(N),q=[];
+  const solid=i=>d[i*4+3]>110;
+  for(let i=0;i<cw;i++)q.push(i,(ch-1)*cw+i);
+  for(let j=0;j<ch;j++)q.push(j*cw,j*cw+cw-1);
+  while(q.length){const i=q.pop();if(out[i]||solid(i))continue;out[i]=1;const xx=i%cw,yy=(i/cw)|0;if(xx>0)q.push(i-1);if(xx<cw-1)q.push(i+1);if(yy>0)q.push(i-cw);if(yy<ch-1)q.push(i+cw);}
+  let x0=1e9,x1=-1,y0=1e9,y1=-1;
+  for(let i=0;i<N;i++){if(!out[i]&&!solid(i)){const xx=i%cw,yy=(i/cw)|0;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}}
+  const sr=ST.getBoundingClientRect(),br=$('#base').getBoundingClientRect();
+  let cx,cy,rx,ry;
+  if(x1<0||x1-x0<2){cx=br.left-sr.left+F*0.3;cy=br.top-sr.top-F*0.26;rx=F*0.1;ry=F*0.15;}
+  else{cx=br.left-sr.left+(x0+x1+1)/2-pad;cy=br.top-sr.top+(y0+y1+1)/2-base;rx=(x1-x0+1)/2;ry=(y1-y0+1)/2;}
+  G={W,H,cx,cy,rx,ry,sF:Math.hypot(W/2/rx,H/2/ry)*1.08};
+  BX.style.width=W+'px';BX.style.height=H+'px';
+}
+function targetP(){if(!G||RM)return 0;const r=IN.getBoundingClientRect(),span=Math.max(1,IN.offsetHeight-G.H);return Math.min(1,Math.max(0,-r.top/span));}
+let tp=0,cp=0,raf=0,still=0,moving=false;
+function frame(pIn){
+  if(!G)return;
+  const {W,H,cx,cy,rx,ry,sF}=G;
+  const p=pIn===undefined?(cp=tp=targetP()):pIn;
+  const zp=Math.min(1,Math.max(0,(p-0.04)/0.76)),e=zp*zp*(3-2*zp);
+  curE=e;
+  const s=sF**e,dx=(W/2-cx)*e,dy=(H/2-cy)*e,hx=cx+dx,hy=cy+dy;
+  WD.style.transformOrigin=cx+'px '+cy+'px';
+  WD.style.transform='translate('+dx+'px,'+dy+'px) scale('+s+')';
+  WD.style.visibility=e>0.995?'hidden':'visible';
+  LZ.style.clipPath='ellipse('+(rx+2)*s+'px '+(ry+2)*s+'px at '+hx+'px '+hy+'px)';
+  const BW=W+2*Math.abs(W/2-hx),BH=H+2*Math.abs(H/2-hy),M=Math.min(BW,BH),R=Math.max(rx,ry),k0=2.6*R/M;
+  const k=Math.min(1,Math.max(k0+(1-k0)*e,2.2*R*s/M));
+  const sc=k*Math.max(BW/W,BH/H);
+  BX.style.transform='translate3d('+(hx-W/2)+'px,'+(hy-H/2)+'px,0) scale('+sc+')';
+  const ov=RM?1:Math.min(1,Math.max(0,(p-0.8)/0.14));
+  OV.style.opacity=ov;OV.classList.toggle('on',ov>0.5);LZ.style.setProperty('--ov',ov);
+  HT.style.opacity=Math.max(0,1-p*10);
+  if(p>0.02&&!LZ.classList.contains('show'))LZ.classList.add('show');
+}
+function loop(){
+  raf=0;
+  const d=tp-cp;
+  cp=Math.abs(d)<0.0004?tp:cp+d*0.22;
+  frame(cp);
+  if(cp!==tp){raf=requestAnimationFrame(loop);}
+  else{clearTimeout(still);still=setTimeout(()=>{moving=false;WD.classList.remove('moving');},140);}
+}
+addEventListener('scroll',()=>{
+  tp=targetP();
+  if(!moving){moving=true;WD.classList.add('moving');}
+  clearTimeout(still);
+  if(!raf)raf=requestAnimationFrame(loop);
+},{passive:true});
+addEventListener('resize',()=>{fit();frame();});
+fit();frame();
+const refit=()=>{fit();frame();};
+if(document.fonts){document.fonts.ready.then(refit);document.fonts.load('800 100px Unbounded').then(refit,()=>{});document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',refit);}
+setTimeout(refit,1500);
+const FL=PHOTOS.map(p=>'photos/'+p.f+'.jpg');
+const IMGS=FL.map(u=>{const i=new Image();i.decoding='async';i.src=u;return i;});
+let fi=FL.indexOf('photos/p18.jpg');
+function flash(){
+  const r=IN.getBoundingClientRect();
+  if(r.bottom>0&&!document.hidden&&!moving){
+    const n=(fi+1)%FL.length,im=IMGS[n];
+    const go=()=>{fi=n;IM.src=FL[n];};
+    (im.decode?im.decode():Promise.resolve()).then(go,go);
+  }
+  setTimeout(flash,520+1400*curE);
+}
+if(!RM)setTimeout(flash,900);
+const SPIN_MS=13*60+1150;
+let lensTimer=0;
+function showLens(){LZ.classList.add('show');}
+function spin(){
+  if(RM)return;
+  LZ.classList.remove('show');
+  MK.classList.remove('go');void MK.offsetWidth;MK.classList.add('go');
+  clearTimeout(lensTimer);lensTimer=setTimeout(showLens,SPIN_MS-250);
+}
+if(RM)showLens();else lensTimer=setTimeout(showLens,SPIN_MS-250);
+MK.addEventListener('click',()=>{if(curE<0.02)spin();});
+
+
+const CATS=[
+  {s:'Soccer',img:'p10',n:PHOTOS.filter(p=>p.s==='Soccer').length},
+  {s:'Baseball',img:'p08',n:PHOTOS.filter(p=>p.s==='Baseball').length},
+  {s:'Basketball',soon:1}
+];
+$('#cats').innerHTML=CATS.map(c=>c.soon
+  ?`<button type="button" class="cat soon" data-s="${c.s}"><span class="badge">Tap me</span>${BALLSVG}<b>${c.s}</b><span>Coming soon</span></button>`
+  :`<button type="button" class="cat" data-s="${c.s}" aria-label="View ${c.n} ${c.s.toLowerCase()} photos"><img src="photos/${c.img}.jpg" alt="" loading="lazy"><b>${c.s}</b><span class="go">${c.n} photos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('');
+reveal('#cats .cat');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;if(b.dataset.s==='Basketball'){openWin();return;}cur=b.dataset.s;view=PHOTOS.filter(p=>p.s===cur);openLb(0);});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
+  document.querySelectorAll('#cats .cat').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transition='transform .12s ease';c.style.transform='perspective(900px) rotateY('+(px*10)+'deg) rotateX('+(-py*10)+'deg) translateY(-4px)';});
+    c.addEventListener('pointerleave',()=>{c.style.transition='transform .5s ease';c.style.transform='';});
+  });
+}
+const lockScroll=on=>{document.documentElement.style.overflow=on?'hidden':'';};
+const win=$('#win');
+let code='';
+try{code=localStorage.getItem('fbc-code')||'';}catch(_){}
+if(!code){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';code='FBC-'+Array.from({length:4},()=>A[Math.random()*A.length|0]).join('');try{localStorage.setItem('fbc-code',code);}catch(_){}}
+$('#wcode').textContent=code;
+$('#wdate').textContent=new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+function openWin(){win.hidden=false;lockScroll(true);const c=win.querySelector('.wcard');c.style.animation='none';void c.offsetWidth;c.style.animation='';const bl=win.querySelector('.wball');bl.style.animation='none';void bl.offsetWidth;bl.style.animation='';if(!RM)confetti();setTimeout(()=>$('#wx').focus(),50);}
+function closeWin(){win.hidden=true;lockScroll(false);}
+$('#wx').onclick=closeWin;
+win.addEventListener('click',e=>{if(e.target===win)closeWin();});
+function confetti(slow){
+  const c=$('#conf'),x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  const cols=['#ff4a1c','#ffffff','#ffb547','#8e1b2e','#ff9a4d'];
+  const G2=slow?.2:.33;
+  const P=Array.from({length:slow?220:170},(_,i)=>({x:W/2+(Math.random()-.5)*60,y:H*.42,vx:(Math.random()-.5)*(slow?13:16),vy:-Math.random()*(slow?12:15)-5,r:Math.random()*6,vr:(Math.random()-.5)*.35,w:6+Math.random()*6,h:9+Math.random()*9,c:cols[i%cols.length]}));
+  let t0=performance.now();
+  (function tick(t){
+    const dt=Math.min(40,t-t0)/16;t0=t;x.clearRect(0,0,W,H);let alive=0;
+    for(const p of P){p.vy+=G2*dt;p.vx*=.992;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.y<H+40)alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*1.7))+1);x.restore();}
+    if(alive&&(!win.hidden||$('#ok').classList.contains('cur')))requestAnimationFrame(tick);else x.clearRect(0,0,W,H);
+  })(t0);
+}
+const lb=$('#lb');
+function show(k){idx=(k+view.length)%view.length;const p=view[idx];$('#lbph').innerHTML=`<img src="photos/${p.f}.jpg" alt="${p.t}">`;$('#lbt').textContent=p.t;$('#lbs').textContent=`${idx+1} of ${view.length}`;$('#lbh').innerHTML=cur+'<span>.</span>';}
+function openLb(k){show(k);lb.classList.add('open');lockScroll(true);$('#lbx').focus();}
+const close=()=>{lb.classList.remove('open');lockScroll(false);};
+let sx=null;
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)show(idx+(dx<0?1:-1));});
+$('#lbx').onclick=close;$('#lbp').onclick=()=>show(idx-1);$('#lbn').onclick=()=>show(idx+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!win.hidden){closeWin();return;}if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
+
+const RATE=85;
+const money=c=>'$'+(c/100).toFixed(2);
+const IND=[1,3,5,10,15,20,30];
+$('#ind').innerHTML=IND.map(n=>`<div><b>${money(n*RATE)}</b><span>${n} photo${n>1?'s':''}</span></div>`).join('');
+const PLANS=[
+  {n:'Small Team',p:25,ph:40},
+  {n:'Standard Team',p:40,ph:75,feat:1},
+  {n:'Full Team',p:60,ph:120},
+  {n:'Season Collection',p:100,ph:200,season:1}
+];
+$('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.feat?' feat':''}">${p.feat?'<span class="flag">Popular pick</span>':''}<h4>${p.n}</h4><div class="price">$${p.p}</div><dl><div><dt>Photos included</dt><dd>up to ${p.ph}${p.season?' across the season':''}</dd></div><div><dt>Per player (15)</dt><dd>${money(Math.round(p.p*100/15))}</dd></div></dl><a class="btn${p.feat?'':' ghost'}" href="#contact" data-pkg="${p.n}">Book ${p.n}</a></div>`).join('');
+
+const SUG=[3,5,10,15,20,30],COV=['One game','Multiple games','Full season'];
+const DEF={players:15,per:5,cov:0};
+let C={...DEF};
+$('#chips').innerHTML=SUG.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
+$('#seg').innerHTML=COV.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('');
+function calc(){
+  const photos=C.players*C.per,total=photos*RATE;
+  $('#kPlayers').value=C.players;$('#oPlayers').textContent=C.players;
+  $('#kPlayers').style.setProperty('--p',((C.players-5)/25*100)+'%');
+  $('#kPer').value=C.per;$('#oPer').textContent=C.per;
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===C.per));
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===C.cov));
+  $('#rTotal').textContent=money(total);
+  $('#rPhotos').textContent=photos;
+  $('#rPer').textContent=money(Math.round(total/C.players));
+  $('#rCov').textContent=COV[C.cov];
+}
+const setPer=v=>{v=Math.round(+v);if(!isFinite(v))return;C.per=Math.min(100,Math.max(1,v));calc();};
+$('#kPlayers').addEventListener('input',e=>{C.players=+e.target.value;calc();});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPer(b.dataset.n);});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){C.cov=+b.dataset.i;calc();}});
+$('#minus').onclick=()=>setPer(C.per-1);
+$('#plus').onclick=()=>setPer(C.per+1);
+$('#kPer').addEventListener('change',e=>setPer(e.target.value));
+$('#reset').onclick=()=>{C={...DEF};calc();};
+calc();
+
+/* ---------- booking wizard ---------- */
+const BK_DEF={name:'',con:'',ig:'',mode:'',indN:5,coll:null,players:15,kind:'custom',per:5,pkg:null,sport:'Soccer',date:'',team:'',where:'',cov:'One game',notes:''};
+let B={...BK_DEF},step=0;
+try{const sv=JSON.parse(localStorage.getItem('fbc-booking')||'null');if(sv&&typeof sv==='object')B={...BK_DEF,...sv};}catch(_){}
+B.coll=null;
+const saveB=()=>{try{localStorage.setItem('fbc-booking',JSON.stringify(B));}catch(_){}};
+const panes=[...document.querySelectorAll('#wiz .pane')],progLis=[...document.querySelectorAll('#prog li')];
+const IND_SUG=[1,3,5,10,15,20,30],T_SUG=[3,5,10,15,20,30];
+$('#indChips').innerHTML=IND_SUG.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
+$('#tChips').innerHTML=T_SUG.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
+$('#tPkg').innerHTML=PLANS.map((p,i)=>`<button type="button" class="opt" data-i="${i}"><b>${p.n}</b><i>$${p.p}</i><span>Up to ${p.ph} photos</span></button>`).join('');
+function price(){
+  if(B.mode==='ind'){
+    return {c:B.indN*RATE,lbl:B.indN+' photo'+(B.indN>1?'s':''),det:`${B.indN} photo${B.indN>1?'s':''} × $0.85`,sum:`${B.indN} individual photo${B.indN>1?'s':''}`};
+  }
+  if(B.mode==='team'){
+    if(B.kind==='pkg'&&B.pkg!==null){const p=PLANS[B.pkg];return {c:p.p*100,lbl:p.n,det:`Up to ${p.ph} photos shared across ${B.players} players · about ${money(Math.round(p.p*100/B.players))} each`,sum:`${p.n} (up to ${p.ph} photos)`};}
+    const ph=B.players*B.per,c=ph*RATE;
+    return {c,lbl:'Custom team order',det:`${B.players} players × ${B.per} photos = ${ph} photos · ${money(Math.round(c/B.players))} per player`,sum:`Custom: ${B.players} players × ${B.per} photos (${ph} photos)`};
+  }
+  return {c:0,lbl:'',det:'',sum:''};
+}
+function paint(){
+  $('#bName').value=B.name;$('#bCon').value=B.con;$('#bIg').value=B.ig;
+  document.querySelectorAll('#wiz [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===B.mode));
+  $('#indBox').hidden=B.mode!=='ind';$('#teamBox').hidden=B.mode!=='team';
+  document.querySelectorAll('#indChips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===B.indN));
+  $('#indN').value=B.indN;
+  $('#tPlayers').value=B.players;$('#tPlayersO').textContent=B.players;$('#tPlayers').style.setProperty('--p',((B.players-5)/25*100)+'%');
+  document.querySelectorAll('#tKind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===B.kind));
+  $('#tCustom').style.display=B.kind==='custom'?'grid':'none';$('#tPkg').style.display=B.kind==='pkg'?'grid':'none';
+  document.querySelectorAll('#tChips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===B.per));
+  $('#tPer').value=B.per;$('#tPerO').textContent=B.per;
+  document.querySelectorAll('#tPkg .opt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===B.pkg));
+  $('#bSport').value=B.sport;$('#bDate').value=B.date;$('#bTeam').value=B.team;$('#bWhere').value=B.where;$('#bNotes').value=B.notes;
+  document.querySelectorAll('#bCov button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===B.cov));
+  const P=price();
+  $('#totLbl').textContent=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a package':'Your price';
+  $('#totAmt').textContent=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'—':money(P.c);
+  $('#totDet').textContent=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Choose one of the packages above.':P.det;
+  saveB();
+}
+function go(n,back){
+  step=n;
+  panes.forEach((p,i)=>{p.classList.toggle('cur',i===n);p.classList.toggle('back',!!back);});
+  $('#ok').classList.remove('cur');
+  progLis.forEach((l,i)=>l.classList.toggle('on',i<=n));
+  if(n===3)review();
+  const w=$('#wiz').getBoundingClientRect();if(w.top<70)$('#wiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+}
+function valid(n){
+  if(n===0){
+    B.name=$('#bName').value.trim();B.con=$('#bCon').value.trim();B.ig=$('#bIg').value.trim();
+    const okN=!!B.name,okC=/^\S+@\S+\.\S+$/.test(B.con)||B.con.replace(/\D/g,'').length>=10;
+    $('#fName').classList.toggle('bad',!okN);$('#fCon').classList.toggle('bad',!okC);
+    let m='';if(!okN)m='Add your name.';else if(!okC)m='Add an email or a 10-digit phone number so Chris can reply.';else if(!B.mode)m='Pick Individual or Team.';
+    $('#err0').textContent=m;saveB();return !m;
+  }
+  if(n===1){
+    const m=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a team package, or switch to Custom.':'';
+    $('#err1').textContent=m;return !m;
+  }
+  if(n===2){B.date=$('#bDate').value;B.team=$('#bTeam').value.trim();B.where=$('#bWhere').value.trim();B.notes=$('#bNotes').value.trim();B.sport=$('#bSport').value;saveB();}
+  return true;
+}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=d=>{if(!d)return 'Not set yet';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
+function review(){
+  const P=price();
+  const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
+  $('#rev').innerHTML=rows.map(([k,v,st])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd><button type="button" data-edit="${st}">Edit</button></div>`).join('');
+  $('#revAmt').textContent=money(P.c);$('#revDet').textContent=P.det;
+}
+function bookingText(){
+  const P=price();
+  return ['Flickedbychrz booking',`Name: ${B.name}`,`Contact: ${B.con}`,`Instagram: ${B.ig||'-'}`,`Photos for: ${B.mode==='ind'?'Individual':'Team ('+B.players+' players)'}`,`Order: ${P.sum}`,`Price: ${money(P.c)}`,`Sport: ${B.sport}`,`Date: ${fmtDate(B.date)}`,`Team: ${B.team||'-'}`,`Where: ${B.where||'-'}`,`Coverage: ${B.cov}`,`Notes: ${B.notes||'-'}`].join('\n');
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(_){return false;}}
+$('#wiz').addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.matches('[data-next]')){if(valid(step))go(step+1);return;}
+  if(t.matches('[data-back]')){go(step-1,true);return;}
+  if(t.dataset.edit!==undefined){go(+t.dataset.edit,true);return;}
+  if(t.dataset.mode){B.mode=t.dataset.mode;$('#err0').textContent='';paint();return;}
+  if(t.closest('#indChips')){B.indN=+t.dataset.n;B.coll=null;paint();return;}
+  if(t.closest('#tKind')){B.kind=t.dataset.k;$('#err1').textContent='';paint();return;}
+  if(t.closest('#tChips')){B.per=+t.dataset.n;paint();return;}
+  if(t.closest('#tPkg')){B.pkg=+t.dataset.i;$('#err1').textContent='';paint();return;}
+  if(t.closest('#bCov')){B.cov=t.dataset.c;paint();return;}
+  if(t.id==='indMinus'){B.indN=Math.max(1,B.indN-1);B.coll=null;paint();return;}
+  if(t.id==='indPlus'){B.indN=Math.min(200,B.indN+1);B.coll=null;paint();return;}
+  if(t.id==='tMinus'){B.per=Math.max(1,B.per-1);paint();return;}
+  if(t.id==='tPlus'){B.per=Math.min(100,B.per+1);paint();return;}
+});
+$('#indN').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(isFinite(v)&&v>0){B.indN=Math.min(200,v);B.coll=null;}paint();});
+$('#tPer').addEventListener('change',e=>{const v=Math.round(+e.target.value);if(isFinite(v)&&v>0)B.per=Math.min(100,v);paint();});
+$('#tPlayers').addEventListener('input',e=>{B.players=+e.target.value;paint();});
+['bName','bCon','bIg','bTeam','bWhere','bNotes','bDate','bSport'].forEach(id=>$('#'+id).addEventListener('change',()=>{const k={bName:'name',bCon:'con',bIg:'ig',bTeam:'team',bWhere:'where',bNotes:'notes',bDate:'date',bSport:'sport'}[id];B[k]=$('#'+id).value.trim?$('#'+id).value.trim():$('#'+id).value;saveB();}));
+let sending=false;
+$('#bookIt').addEventListener('click',async()=>{
+  if(sending)return;
+  const P=price(),bt=$('#bookIt');
+  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(P.c)}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(P.c),sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
+  sending=true;bt.textContent='Sending…';bt.disabled=true;$('#err3').textContent='';
+  let sent=false;
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()});
+    sent=r.ok;
+  }catch(_){sent=false;}
+  sending=false;bt.textContent='Book it';bt.disabled=false;
+  if(!sent){
+    $('#err3').innerHTML='That didn\'t go through. Check your connection and tap Book it again, or <a href="https://ig.me/m/flickedbychrz" style="color:#fff">message Chris on Instagram</a>.';
+    return;
+  }
+  try{localStorage.removeItem('fbc-booking');}catch(_){}
+  panes.forEach(p=>p.classList.remove('cur'));
+  progLis.forEach(l=>l.classList.add('on'));
+  $('#okName').textContent=B.name.split(' ')[0]||'you';
+  const ok=$('#ok');ok.classList.remove('cur');void ok.offsetWidth;ok.classList.add('cur');
+  buzz();
+  if(!RM)setTimeout(()=>confetti(true),2050);
+});
+function buzz(){
+  try{
+    if(navigator.vibrate){navigator.vibrate([2050,40,90,40,90,160]);}
+    else{const l=document.querySelector('.hap');if(l){l.click();setTimeout(()=>{try{l.click();}catch(_){}},2050);}}
+  }catch(_){}
+}
+$('#okNew').addEventListener('click',()=>{B={...BK_DEF};saveB();paint();go(0,true);});
+function prefill(o){Object.assign(B,o);paint();go(0);$('#contact').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#bName').focus({preventScroll:true}),600);}
+$('#plans').addEventListener('click',e=>{const a=e.target.closest('[data-pkg]');if(!a)return;e.preventDefault();prefill({mode:'team',kind:'pkg',pkg:PLANS.findIndex(p=>p.n===a.dataset.pkg)});});
+$('#reqCalc').onclick=()=>prefill({mode:'team',kind:'custom',players:C.players,per:C.per,cov:COV[C.cov]});
+paint();
+
+$('#yr').textContent=new Date().getFullYear();
+reveal('.band h2, .portrait, .about p, .step3, .ind div, .plan, .calc-box, .wiz, .fmark');
+setTimeout(()=>document.querySelectorAll('.r:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),1500);
+}
+</script>
+</body>
+</html>
