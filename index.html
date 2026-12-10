@@ -391,6 +391,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .rev dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .rev button{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:600}
 .rev button:hover{text-decoration:underline}
+.avail{font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.4}
 .fine2{font-size:13px;color:rgba(255,255,255,.5);margin:0}
 .ok{display:none;text-align:center;padding:8px 0 4px;gap:14px;justify-items:center}
 .ok.cur{display:grid;animation:paneIn .8s ease}
@@ -484,7 +485,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <h3>About the game<span class="pd">.</span></h3>
       <div class="two">
         <div class="f"><label for="bSport">Sport</label><select id="bSport"><option>Soccer</option><option>Baseball</option><option>Basketball</option><option>Other</option></select></div>
-        <div class="f"><label for="bDate">Date <small>(if you know it)</small></label><input id="bDate" type="date"></div>
+        <div class="f"><label for="bDate">Date <small>(if you know it)</small></label><input id="bDate" type="date"><small class="avail">*Chris will confirm with you shortly that he’s available.</small></div>
         <div class="f"><label for="bTeam">Team or school</label><input id="bTeam" placeholder="e.g. Nutley U16"></div>
         <div class="f"><label for="bWhere">Field or town</label><input id="bWhere" placeholder="Where's the game?"></div>
       </div>
