@@ -46,7 +46,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
-<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><textarea name="notes"></textarea><input name="bot-field"></form>
+<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><input name="payment"><textarea name="notes"></textarea><input name="bot-field"></form>
 
 <style>
 .nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.92);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
@@ -363,6 +363,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .row2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .row2 output{font-family:Unbounded,"Arial Black",sans-serif;font-size:22px}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.5)}
+.opts.pay{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.pay .opt{padding:14px 12px;text-align:center;justify-items:center}
+.opts.pay .opt b{font-size:14px}
+.opts.pay .opt span{font-size:13px}
 .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pk .opt{padding:14px}
 .pk .opt b{font-size:15px}
@@ -411,7 +415,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .ok .last{background:#0f0f0f;border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;max-width:30em;font-size:15px;color:rgba(255,255,255,.85);margin:0}
 .ok .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
-@media(max-width:520px){.two{grid-template-columns:1fr}.prog li{font-size:12px}.rev div{grid-template-columns:6.5em minmax(0,1fr) auto}}
+@media(max-width:520px){.opts.pay .opt svg{width:24px;height:24px}.two{grid-template-columns:1fr}.prog li{font-size:12px}.rev div{grid-template-columns:6.5em minmax(0,1fr) auto}}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <div>
@@ -465,6 +469,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         </div>
       </div>
       <div class="tot" aria-live="polite"><small id="totLbl">Your price</small><div class="amt" id="totAmt">$0.00</div><div class="det" id="totDet"></div></div>
+      <span class="lbl" id="payLbl">How will you pay?</span>
+      <div class="opts pay" id="payOpts" role="group" aria-labelledby="payLbl">
+        <button type="button" class="opt" data-pay="Venmo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9.5c.4-1 1.2-1.5 2-1.5 1.2 0 2 .8 2 1.8 0 2.2-4 2.4-4 5.2h4M12 18h.01"/></svg><b>Venmo</b><span>Send to Chris</span></button>
+        <button type="button" class="opt" data-pay="Apple Pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M19 9a5 5 0 0 1 0 6M21.5 7a8 8 0 0 1 0 10"/></svg><b>Apple Pay</b><span>Tap to pay</span></button>
+        <button type="button" class="opt" data-pay="Cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg><b>Cash</b><span>At the game</span></button>
+      </div>
+      <p class="fine2">You pay after Chris confirms your booking. Nothing is charged on this site.</p>
       <p class="err2" id="err1" role="alert"></p>
       <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn" data-next>Next</button></div>
     </div>
@@ -820,7 +831,7 @@ $('#reset').onclick=()=>{C={...DEF};calc();};
 calc();
 
 /* ---------- booking wizard ---------- */
-const BK_DEF={name:'',con:'',ig:'',mode:'',indN:5,coll:null,players:15,kind:'custom',per:5,pkg:null,sport:'Soccer',date:'',team:'',where:'',cov:'One game',notes:''};
+const BK_DEF={name:'',con:'',ig:'',mode:'',indN:5,coll:null,players:15,kind:'custom',per:5,pkg:null,sport:'Soccer',date:'',team:'',where:'',cov:'One game',notes:'',pay:''};
 let B={...BK_DEF},step=0;
 try{const sv=JSON.parse(localStorage.getItem('fbc-booking')||'null');if(sv&&typeof sv==='object')B={...BK_DEF,...sv};}catch(_){}
 B.coll=null;
@@ -854,6 +865,7 @@ function paint(){
   $('#tPer').value=B.per;$('#tPerO').textContent=B.per;
   document.querySelectorAll('#tPkg .opt').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===B.pkg));
   $('#bSport').value=B.sport;$('#bDate').value=B.date;$('#bTeam').value=B.team;$('#bWhere').value=B.where;$('#bNotes').value=B.notes;
+  document.querySelectorAll('#payOpts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pay===B.pay));
   document.querySelectorAll('#bCov button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===B.cov));
   const P=price();
   $('#totLbl').textContent=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a package':'Your price';
@@ -878,7 +890,7 @@ function valid(n){
     $('#err0').textContent=m;saveB();return !m;
   }
   if(n===1){
-    const m=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a team package, or switch to Custom.':'';
+    const m=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a team package, or switch to Custom.':(!B.pay?'Pick how you\'ll pay: Venmo, Apple Pay or Cash.':'');
     $('#err1').textContent=m;return !m;
   }
   if(n===2){B.date=$('#bDate').value;B.team=$('#bTeam').value.trim();B.where=$('#bWhere').value.trim();B.notes=$('#bNotes').value.trim();B.sport=$('#bSport').value;saveB();}
@@ -888,13 +900,13 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmtDate=d=>{if(!d)return 'Not set yet';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
 function review(){
   const P=price();
-  const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
+  const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Payment',B.pay||'—',1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
   $('#rev').innerHTML=rows.map(([k,v,st])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd><button type="button" data-edit="${st}">Edit</button></div>`).join('');
   $('#revAmt').textContent=money(P.c);$('#revDet').textContent=P.det;
 }
 function bookingText(){
   const P=price();
-  return ['Flickedbychrz booking',`Name: ${B.name}`,`Contact: ${B.con}`,`Instagram: ${B.ig||'-'}`,`Photos for: ${B.mode==='ind'?'Individual':'Team ('+B.players+' players)'}`,`Order: ${P.sum}`,`Price: ${money(P.c)}`,`Sport: ${B.sport}`,`Date: ${fmtDate(B.date)}`,`Team: ${B.team||'-'}`,`Where: ${B.where||'-'}`,`Coverage: ${B.cov}`,`Notes: ${B.notes||'-'}`].join('\n');
+  return ['Flickedbychrz booking',`Name: ${B.name}`,`Contact: ${B.con}`,`Instagram: ${B.ig||'-'}`,`Photos for: ${B.mode==='ind'?'Individual':'Team ('+B.players+' players)'}`,`Order: ${P.sum}`,`Price: ${money(P.c)}`,`Payment: ${B.pay||'-'}`,`Sport: ${B.sport}`,`Date: ${fmtDate(B.date)}`,`Team: ${B.team||'-'}`,`Where: ${B.where||'-'}`,`Coverage: ${B.cov}`,`Notes: ${B.notes||'-'}`].join('\n');
 }
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(_){return false;}}
 $('#wiz').addEventListener('click',e=>{
@@ -907,6 +919,7 @@ $('#wiz').addEventListener('click',e=>{
   if(t.closest('#tKind')){B.kind=t.dataset.k;$('#err1').textContent='';paint();return;}
   if(t.closest('#tChips')){B.per=+t.dataset.n;paint();return;}
   if(t.closest('#tPkg')){B.pkg=+t.dataset.i;$('#err1').textContent='';paint();return;}
+  if(t.dataset.pay){B.pay=t.dataset.pay;$('#err1').textContent='';paint();return;}
   if(t.closest('#bCov')){B.cov=t.dataset.c;paint();return;}
   if(t.id==='indMinus'){B.indN=Math.max(1,B.indN-1);B.coll=null;paint();return;}
   if(t.id==='indPlus'){B.indN=Math.min(200,B.indN+1);B.coll=null;paint();return;}
@@ -921,7 +934,7 @@ let sending=false;
 $('#bookIt').addEventListener('click',async()=>{
   if(sending)return;
   const P=price(),bt=$('#bookIt');
-  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(P.c)}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(P.c),sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
+  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(P.c)}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(P.c),payment:B.pay||'-',sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
   sending=true;bt.textContent='Sending…';bt.disabled=true;$('#err3').textContent='';
   let sent=false;
   try{
