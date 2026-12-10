@@ -48,7 +48,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
-<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><input name="payment"><input name="photo_choice"><input name="photo_price"><input name="travel_fee"><input name="distance"><textarea name="notes"></textarea><input name="bot-field"></form>
+<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><input name="payment"><input name="photo_price"><input name="travel_fee"><input name="distance"><textarea name="notes"></textarea><input name="bot-field"></form>
 
 <style>
 .nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.92);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
@@ -296,7 +296,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   <div class="sub">
     <div class="subhead"><h3>Team packages</h3><p>Per-player prices based on a team of 15</p></div>
     <div class="plans" id="plans"></div>
-    <p class="note">Photos are shared by the whole team. Need more? Any amount works at $0.85 a photo. <b>Want to pick your own photos? +$3.</b></p>
+    <p class="note">Photos are shared by the whole team. Need more? Any amount works at $0.85 a photo.</p>
   </div>
 
   <div class="sub">
@@ -331,7 +331,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 <section class="band faq" id="faq"><div class="wrap">
   <div><h2>Questions<span class="pd">.</span></h2><p style="color:var(--mute);margin:10px 0 0">Still wondering something? <a href="https://ig.me/m/flickedbychrz" style="color:var(--acc);font-weight:600">Message Chris on Instagram</a>.</p></div>
-  <div><details><summary>How do I get my photos?</summary><p>Chris sends your edited photos by Google Drive link or Instagram DM, whichever you prefer.</p></details><details><summary>How long does it take?</summary><p>Your edited photos arrive within a week after the game.</p></details><details><summary>Do I get to pick my photos?</summary><p>Chris picks the best shots for you. Want to choose your own from a preview instead? Add it for $3 when you book.</p></details><details><summary>What if the game gets rained out or cancelled?</summary><p>Your choice: reschedule to another game, or get a full refund.</p></details><details><summary>When and how do I pay?</summary><p>Most people pay at the game or after they get their photos. Venmo (@Christopher-Cherisier), Apple Pay or cash. Nothing is charged on this site.</p></details><details><summary>Is there a minimum order?</summary><p>Yes. Orders start at $10, which is 12 photos.</p></details><details><summary>Is there a travel fee?</summary><p>Free within 15 miles of Nutley, NJ. Farther games are $5 to $15 based on driving distance, and over 50 miles gets a custom quote. It's worked out automatically when you book.</p></details><details><summary>How do team photos work?</summary><p>Team packages give a set number of photos shared across the whole team. They aren't split evenly per player. Need more? Build a custom team order at $0.85 a photo.</p></details></div>
+  <div><details><summary>How do I get my photos?</summary><p>Chris sends your edited photos by Google Drive link or Instagram DM, whichever you prefer.</p></details><details><summary>How long does it take?</summary><p>Your edited photos arrive within a week after the game.</p></details><details><summary>Do I get to pick my photos?</summary><p>Chris picks and edits the best shots from your game for you.</p></details><details><summary>What if the game gets rained out or cancelled?</summary><p>Your choice: reschedule to another game, or get a full refund.</p></details><details><summary>When and how do I pay?</summary><p>Most people pay at the game or after they get their photos. Venmo (@Christopher-Cherisier), Apple Pay or cash. Nothing is charged on this site.</p></details><details><summary>Is there a minimum order?</summary><p>Yes. Orders start at $10, which is 12 photos.</p></details><details><summary>Is there a travel fee?</summary><p>Free within 15 miles of Nutley, NJ. Farther games are $5 to $15 based on driving distance, and over 50 miles gets a custom quote. It's worked out automatically when you book.</p></details><details><summary>How do team photos work?</summary><p>Team packages give a set number of photos shared across the whole team. They aren't split evenly per player. Need more? Build a custom team order at $0.85 a photo.</p></details></div>
 </div></section>
 
 <style>
@@ -404,7 +404,6 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .tip[hidden]{display:none}
 .tip button{all:unset;cursor:pointer;color:var(--acc);font-weight:700;font-size:14px}
 .tip button:hover{text-decoration:underline}
-#pickOpts button{min-width:0}
 .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pk .opt{padding:14px}
 .pk .opt b{font-size:15px}
@@ -531,8 +530,6 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
         </div>
       </div>
       <div class="tot" aria-live="polite"><small id="totLbl">Your price</small><div class="amt" id="totAmt">$0.00</div><div class="det" id="totDet"></div></div>
-      <span class="lbl" id="pickLbl">Who picks the photos?</span>
-      <div class="chipz" id="pickOpts" role="group" aria-labelledby="pickLbl"><button type="button" data-pick="chris">Chris picks the best (included)</button><button type="button" data-pick="own">I'll choose my own (+$3)</button></div>
       <span class="lbl" id="payLbl">How will you pay?</span>
       <div class="opts pay" id="payOpts" role="group" aria-labelledby="payLbl">
         <button type="button" class="opt" data-pay="Venmo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9.5c.4-1 1.2-1.5 2-1.5 1.2 0 2 .8 2 1.8 0 2.2-4 2.4-4 5.2h4M12 18h.01"/></svg><b>Venmo</b><span>Send to Chris</span></button>
@@ -881,7 +878,7 @@ $('#plans').innerHTML=PLANS.map(p=>`<div class="plan"><h4>${p.n}</h4><div class=
 
 
 /* ---------- booking wizard ---------- */
-const BK_DEF={pick:'chris',name:'',con:'',ig:'',mode:'',indN:12,coll:null,players:15,kind:'custom',per:5,pkg:null,sport:'Soccer',date:'',team:'',where:'',cov:'One game',notes:'',pay:''};
+const BK_DEF={name:'',con:'',ig:'',mode:'',indN:12,coll:null,players:15,kind:'custom',per:5,pkg:null,sport:'Soccer',date:'',team:'',where:'',cov:'One game',notes:'',pay:''};
 let B={...BK_DEF},step=0;
 try{const sv=JSON.parse(localStorage.getItem('fbc-booking')||'null');if(sv&&typeof sv==='object')B={...BK_DEF,...sv};}catch(_){}
 B.coll=null;
@@ -892,8 +889,8 @@ $('#indChips').innerHTML=IND_SUG.map(n=>`<button type="button" data-n="${n}">${n
 $('#tChips').innerHTML=T_SUG.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
 $('#tPkg').innerHTML=PLANS.map((p,i)=>`<button type="button" class="opt" data-i="${i}"><b>${p.n}</b><i>$${p.p}</i><span>Up to ${p.ph} photos</span></button>`).join('');
 function price(){
-  const P=basePrice(),own=B.pick==='own'&&P.c>0;
-  return {...P,base:P.c,c:P.c+(own?300:0),det:P.det+(own?' · +$3 to choose your own photos':''),sum:P.sum+(own?' + choose own photos ($3)':'')};
+  const P=basePrice();
+  return {...P,base:P.c};
 }
 const MIN_C=1000;
 function bestPkgFor(photos,c){let best=null;PLANS.forEach((p,i)=>{if(p.ph>=photos&&p.p*100<c&&(!best||p.p<best.p.p))best={p,i};});return best;}
@@ -925,7 +922,6 @@ function paint(){
   document.querySelectorAll('#bCov button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===B.cov));
   $('#venmoNote').hidden=B.pay!=='Venmo';
   if(basePrice().c>=MIN_C&&/smallest order/.test($('#err1').textContent))$('#err1').textContent='';
-  document.querySelectorAll('#pickOpts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===B.pick));
   const tipEl=$('#pkgTip');
   if(B.mode==='team'&&B.kind==='custom'){const ph=B.players*B.per,bp=bestPkgFor(ph,ph*RATE);if(bp){tipEl.hidden=false;tipEl.innerHTML=`<span>Better deal: <b>${bp.p.n}</b> gives up to ${bp.p.ph} photos for $${bp.p.p}.</span><button type="button" data-usepkg="${bp.i}">Switch to it</button>`;}else tipEl.hidden=true;}else tipEl.hidden=true;
   const P=price();
@@ -1035,7 +1031,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmtDate=d=>{if(!d)return 'Not set yet';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
 function review(){
   const P=price();
-  const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Photo picks',B.pick==='own'?'Customer chooses (+$3)':'Chris picks the best',1],['Payment',B.pay||'—',1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
+  const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Payment',B.pay||'—',1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
   $('#rev').innerHTML=rows.map(([k,v,st])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd><button type="button" data-edit="${st}">Edit</button></div>`).join('');
   const X=totals(),known=T.st==='ok'||T.st==='quote';
   $('#revDist').hidden=!known;$('#revMiles').textContent=known?milesTxt(T.miles):'';
@@ -1063,7 +1059,6 @@ $('#wiz').addEventListener('click',e=>{
   if(t.closest('#tKind')){B.kind=t.dataset.k;$('#err1').textContent='';paint();return;}
   if(t.closest('#tChips')){B.per=+t.dataset.n;paint();return;}
   if(t.closest('#tPkg')){B.pkg=+t.dataset.i;$('#err1').textContent='';paint();return;}
-  if(t.dataset.pick){B.pick=t.dataset.pick;paint();return;}
   if(t.dataset.usepkg!==undefined){B.kind='pkg';B.pkg=+t.dataset.usepkg;$('#err1').textContent='';paint();return;}
   if(t.dataset.pay){B.pay=t.dataset.pay;$('#err1').textContent='';paint();return;}
   if(t.closest('#bCov')){B.cov=t.dataset.c;paint();return;}
@@ -1082,7 +1077,7 @@ $('#bookIt').addEventListener('click',async()=>{
   const bt=$('#bookIt');
   if(T.st==='loading'){$('#err3').textContent='Still checking the travel distance. Try again in a second.';return;}
   const X=totals(),P=X.P,tl=travelLabel(X.tr),tq=X.tr.kind==='quote'?' + travel quote':X.tr.kind==='tbc'?' + travel TBC':'';
-  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(X.total)}${tq}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(X.total)+tq,photo_price:money(P.c),travel_fee:tl,distance:(T.st==='ok'||T.st==='quote')?milesTxt(T.miles)+' from Nutley, NJ':'-',photo_choice:B.pick==='own'?'Customer chooses own (+$3)':'Chris picks the best',payment:B.pay||'-',sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
+  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(X.total)}${tq}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(X.total)+tq,photo_price:money(P.c),travel_fee:tl,distance:(T.st==='ok'||T.st==='quote')?milesTxt(T.miles)+' from Nutley, NJ':'-',payment:B.pay||'-',sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
   sending=true;bt.textContent='Sending…';bt.disabled=true;$('#err3').textContent='';
   let sent=false;
   try{
