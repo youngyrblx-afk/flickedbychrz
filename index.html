@@ -46,7 +46,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
-<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><input name="payment"><textarea name="notes"></textarea><input name="bot-field"></form>
+<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><input name="payment"><input name="photo_price"><input name="travel_fee"><input name="distance"><textarea name="notes"></textarea><input name="bot-field"></form>
 
 <style>
 .nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.92);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
@@ -227,6 +227,18 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
     <p class="fine">Team photos are shared across the whole team, not guaranteed equally to each player. Per-player amounts are estimates, rounded to the nearest cent.</p>
   </div>
 
+  <div class="sub">
+    <div class="subhead"><h3>Travel fee</h3><p>Driving distance from Nutley, NJ</p></div>
+    <div class="ind">
+      <div><b>FREE</b><span>Up to 15 miles</span></div>
+      <div><b>$5</b><span>15 to 25 miles</span></div>
+      <div><b>$10</b><span>25 to 35 miles</span></div>
+      <div><b>$15</b><span>35 to 50 miles</span></div>
+      <div><b>Quote</b><span>Over 50 miles</span></div>
+    </div>
+    <p class="fine">Worked out automatically from your game location when you book, using real driving distance. Over 50 miles, Chris sends you a custom quote.</p>
+  </div>
+
 </div></section>
 
 <style>
@@ -392,6 +404,27 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .rev button{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:600}
 .rev button:hover{text-decoration:underline}
 .avail{font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.4}
+.whererow{display:flex;gap:8px}
+.whererow input{flex:1}
+.wiz .whererow .btn{min-width:0;padding:0 16px;min-height:48px}
+.trv{margin-top:8px;border-radius:12px;background:#0f0f0f;border:1px solid rgba(255,255,255,.1);padding:12px 14px;font-size:14px;color:rgba(255,255,255,.8);display:grid;gap:6px}
+.trv:empty{display:none}
+.trv p{margin:0}
+.trv .r3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.trv .r3 b{color:#fff;white-space:nowrap;font-size:15px}
+.trv .r3 b.hl{color:var(--acc)}
+.trv .found{font-size:12.5px;color:rgba(255,255,255,.5);overflow-wrap:anywhere}
+.trv.warn{border-color:rgba(255,138,107,.55)}
+.trv.warn p{color:#ffb19c}
+.spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spn .8s linear infinite;display:inline-block;vertical-align:-2px;margin-right:8px}
+@keyframes spn{to{transform:rotate(360deg)}}
+.brk{gap:8px}
+.brk .bl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:rgba(255,255,255,.72)}
+.brk .bl b{color:#fff;white-space:nowrap;text-align:right}
+.brk .bl[hidden]{display:none}
+.brk .tl{border-top:1px solid rgba(255,255,255,.14);padding-top:10px;margin-top:2px;align-items:center}
+.brk .tl span{font-weight:700;color:#fff}
+.brk .tl .amt{font-size:clamp(30px,4.5vw,42px)}
 .fine2{font-size:13px;color:rgba(255,255,255,.5);margin:0}
 .ok{display:none;text-align:center;padding:8px 0 4px;gap:14px;justify-items:center}
 .ok.cur{display:grid;animation:paneIn .8s ease}
@@ -476,7 +509,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <button type="button" class="opt" data-pay="Apple Pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M19 9a5 5 0 0 1 0 6M21.5 7a8 8 0 0 1 0 10"/></svg><b>Apple Pay</b><span>Tap to pay</span></button>
         <button type="button" class="opt" data-pay="Cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg><b>Cash</b><span>At the game</span></button>
       </div>
-      <p class="fine2">You pay after Chris confirms your booking. Nothing is charged on this site.</p>
+      <p class="fine2">You pay after Chris confirms your booking. Nothing is charged on this site. Any travel fee is added after you enter the game location.</p>
       <p class="err2" id="err1" role="alert"></p>
       <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn" data-next>Next</button></div>
     </div>
@@ -487,18 +520,28 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <div class="f"><label for="bSport">Sport</label><select id="bSport"><option>Soccer</option><option>Baseball</option><option>Basketball</option><option>Other</option></select></div>
         <div class="f"><label for="bDate">Date <small>(if you know it)</small></label><input id="bDate" type="date"><small class="avail">*Chris will confirm with you shortly that he’s available.</small></div>
         <div class="f"><label for="bTeam">Team or school</label><input id="bTeam" placeholder="e.g. Nutley U16"></div>
-        <div class="f"><label for="bWhere">Field or town</label><input id="bWhere" placeholder="Where's the game?"></div>
+      </div>
+      <div class="f" id="fWhere"><label for="bWhere">Game location <small>(field, school or address)</small></label>
+        <div class="whererow"><input id="bWhere" placeholder="e.g. Clifton High School, Clifton, NJ" autocomplete="off" enterkeyhint="search"><button type="button" class="btn ghost" id="chkDist">Check</button></div>
+        <div class="trv" id="trv" aria-live="polite"></div>
       </div>
       <span class="lbl" id="covLbl2">Coverage</span>
       <div class="chipz" id="bCov" role="group" aria-labelledby="covLbl2"><button type="button" data-c="One game">One game</button><button type="button" data-c="Multiple games">Multiple games</button><button type="button" data-c="Full season">Full season</button></div>
       <div class="f"><label for="bNotes">Anything else? <small>(optional)</small></label><textarea id="bNotes" placeholder="Jersey number, positions, shots you want..."></textarea></div>
+      <p class="err2" id="err2" role="alert"></p>
       <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn" data-next>Review</button></div>
     </div>
 
     <div class="pane" data-step="3">
       <h3>Look good<span class="pd">?</span></h3>
       <dl class="rev" id="rev"></dl>
-      <div class="tot"><small>Final price</small><div class="amt" id="revAmt">$0.00</div><div class="det" id="revDet"></div></div>
+      <div class="tot brk">
+        <div class="bl" id="revDist"><span>Distance from Nutley, NJ</span><b id="revMiles"></b></div>
+        <div class="bl"><span>Photography</span><b id="revPhoto"></b></div>
+        <div class="bl"><span>Travel fee</span><b id="revTravel"></b></div>
+        <div class="bl tl"><span id="revTotLbl">Total</span><div class="amt" id="revAmt">$0.00</div></div>
+        <div class="det" id="revDet"></div>
+      </div>
       <p class="fine2">Tapping Book it sends this to Chris. He confirms availability and the final price before anything is paid. Nothing is charged on this site.</p>
       <p class="err2" id="err3" role="alert"></p>
       <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn big" id="bookIt">Book it</button></div>
@@ -880,6 +923,8 @@ function go(n,back){
   $('#ok').classList.remove('cur');
   progLis.forEach((l,i)=>l.classList.toggle('on',i<=n));
   if(n===3)review();
+  if(n===2&&($('#bWhere').value||'').trim()&&T.q!==$('#bWhere').value.trim())checkTravel();
+  if(n===2&&T.st==='empty')renderTravel();
   const w=$('#wiz').getBoundingClientRect();if(w.top<70)$('#wiz').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
 }
 function valid(n){
@@ -894,8 +939,79 @@ function valid(n){
     const m=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a team package, or switch to Custom.':(!B.pay?'Pick how you\'ll pay: Venmo, Apple Pay or Cash.':'');
     $('#err1').textContent=m;return !m;
   }
-  if(n===2){B.date=$('#bDate').value;B.team=$('#bTeam').value.trim();B.where=$('#bWhere').value.trim();B.notes=$('#bNotes').value.trim();B.sport=$('#bSport').value;saveB();}
+  if(n===2){B.date=$('#bDate').value;B.team=$('#bTeam').value.trim();B.where=$('#bWhere').value.replace(/\s+/g,' ').trim();B.notes=$('#bNotes').value.trim();B.sport=$('#bSport').value;saveB();}
   return true;
+}
+/* ---------- travel fee ---------- */
+let T={q:'',st:'empty'},tSeq=0,tTimer=0,tPromise=null;
+function checkTravel(force){
+  const q=($('#bWhere').value||'').replace(/\s+/g,' ').trim();
+  B.where=q;saveB();
+  if(!q){tSeq++;T={q:'',st:'empty'};renderTravel();return Promise.resolve(T);}
+  if(!force&&q===T.q&&T.st!=='error'&&tPromise)return tPromise;
+  if(q.length<3){T={q,st:'invalid'};renderTravel();return Promise.resolve(T);}
+  const my=++tSeq;T={q,st:'loading'};renderTravel();
+  const ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  const to=setTimeout(()=>ctl&&ctl.abort(),15000);
+  tPromise=fetch('/.netlify/functions/travel?to='+encodeURIComponent(q),{signal:ctl?ctl.signal:undefined})
+    .then(r=>r.json().catch(()=>({ok:false,error:'unavailable'})))
+    .catch(()=>({ok:false,error:'unavailable'}))
+    .then(j=>{
+      clearTimeout(to);
+      if(my!==tSeq)return T;
+      if(j&&j.ok&&typeof j.miles==='number'){
+        T=j.quote?{q,st:'quote',miles:j.miles,place:j.place||''}:{q,st:'ok',miles:j.miles,fee:Number(j.fee)||0,place:j.place||''};
+      }else{
+        const e=j&&j.error;
+        T={q,st:e==='not_found'||e==='vague'||e==='invalid'?e:(e==='no_route'?'no_route':'error'),place:(j&&j.place)||''};
+      }
+      renderTravel();if(step===3)review();
+      return T;
+    });
+  return tPromise;
+}
+const milesTxt=m=>(Math.round(m*10)/10).toFixed(1).replace(/\.0$/,'')+' miles';
+function renderTravel(){
+  const el=$('#trv');el.classList.remove('warn');$('#err2').textContent='';
+  const found=T.place?`<p class="found">Location found: ${esc(T.place)}</p>`:'';
+  let h='';
+  if(T.st==='empty')h='<p>Add the game location to see your travel fee. It\'s free within 15 miles of Nutley, NJ.</p>';
+  else if(T.st==='loading')h='<p><span class="spin" aria-hidden="true"></span>Checking distance from Nutley, NJ…</p>';
+  else if(T.st==='ok')h=`<div class="r3"><span>Distance from Nutley, NJ</span><b>${milesTxt(T.miles)}</b></div><div class="r3"><span>Travel fee</span><b class="hl">${T.fee===0?'FREE':money(T.fee*100)}</b></div>${found}`;
+  else if(T.st==='quote')h=`<div class="r3"><span>Distance from Nutley, NJ</span><b>${milesTxt(T.miles)}</b></div><p><b style="color:#fff">This location requires a custom travel quote.</b> You can still send your booking. Chris will confirm the final price before your booking is accepted.</p>${found}`;
+  else if(T.st==='not_found'){el.classList.add('warn');h='<p>We couldn\'t find that location. Try adding the town and state, like "Clifton High School, Clifton, NJ".</p>';}
+  else if(T.st==='vague'){el.classList.add('warn');h='<p>That\'s too general to measure. Add the field, school or street address and the town.</p>';}
+  else if(T.st==='invalid'){el.classList.add('warn');h='<p>Type a little more of the location, like the field or school name and the town.</p>';}
+  else if(T.st==='no_route'){h=`<p>We couldn\'t find a driving route to that location, so no travel fee was added. Chris will confirm it with you.</p>${found}`;}
+  else {h='<p>We couldn\'t calculate the distance right now, so no travel fee was added. Chris will confirm it with you before your booking is accepted.</p>';}
+  el.innerHTML=h;
+}
+function totals(){
+  const P=price();
+  let tr;
+  if(T.st==='ok')tr={kind:T.fee===0?'free':'fee',c:T.fee*100};
+  else if(T.st==='quote')tr={kind:'quote',c:0};
+  else tr={kind:'tbc',c:0};
+  return {P,tr,total:P.c+tr.c};
+}
+const travelLabel=tr=>tr.kind==='free'?'FREE':tr.kind==='fee'?money(tr.c):tr.kind==='quote'?'Custom quote':'To be confirmed';
+$('#bWhere').addEventListener('input',()=>{clearTimeout(tTimer);const v=$('#bWhere').value.trim();if(v.length>=5)tTimer=setTimeout(()=>checkTravel(),1200);else if(!v)checkTravel();});
+$('#bWhere').addEventListener('change',()=>{clearTimeout(tTimer);checkTravel();});
+$('#bWhere').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(tTimer);checkTravel(true);}});
+$('#chkDist').addEventListener('click',()=>{clearTimeout(tTimer);checkTravel(true);});
+async function nextFromGame(btn){
+  valid(2);
+  const q=($('#bWhere').value||'').replace(/\s+/g,' ').trim();
+  if(q&&(T.q!==q||T.st==='loading'||T.st==='error')){
+    const old=btn.textContent;btn.textContent='Checking…';btn.disabled=true;
+    clearTimeout(tTimer);await checkTravel(T.st==='error');
+    btn.textContent=old;btn.disabled=false;
+  }else if(!q){checkTravel();}
+  if(T.st==='not_found'||T.st==='vague'||T.st==='invalid'){
+    $('#err2').textContent='Fix the game location so we can work out the travel fee, or clear it and Chris will confirm it.';
+    $('#bWhere').focus();return;
+  }
+  go(3);
 }
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=d=>{if(!d)return 'Not set yet';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
@@ -903,16 +1019,25 @@ function review(){
   const P=price();
   const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Payment',B.pay||'—',1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
   $('#rev').innerHTML=rows.map(([k,v,st])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd><button type="button" data-edit="${st}">Edit</button></div>`).join('');
-  $('#revAmt').textContent=money(P.c);$('#revDet').textContent=P.det;
+  const X=totals(),known=T.st==='ok'||T.st==='quote';
+  $('#revDist').hidden=!known;$('#revMiles').textContent=known?milesTxt(T.miles):'';
+  $('#revPhoto').textContent=money(X.P.c);
+  $('#revTravel').textContent=T.st==='loading'?'Checking…':travelLabel(X.tr);
+  $('#revTotLbl').textContent=X.tr.kind==='quote'||X.tr.kind==='tbc'?'Total before travel':'Total';
+  $('#revAmt').textContent=money(X.total);
+  let note=X.P.det;
+  if(X.tr.kind==='quote')note+='. This location requires a custom travel quote. The final price will be confirmed before your booking is accepted.';
+  else if(X.tr.kind==='tbc')note+=B.where?'. We couldn\'t calculate the travel fee, so none was added. Chris will confirm it before your booking is accepted.':'. No game location yet, so Chris will confirm any travel fee before your booking is accepted.';
+  $('#revDet').textContent=note;
 }
 function bookingText(){
   const P=price();
-  return ['Flickedbychrz booking',`Name: ${B.name}`,`Contact: ${B.con}`,`Instagram: ${B.ig||'-'}`,`Photos for: ${B.mode==='ind'?'Individual':'Team ('+B.players+' players)'}`,`Order: ${P.sum}`,`Price: ${money(P.c)}`,`Payment: ${B.pay||'-'}`,`Sport: ${B.sport}`,`Date: ${fmtDate(B.date)}`,`Team: ${B.team||'-'}`,`Where: ${B.where||'-'}`,`Coverage: ${B.cov}`,`Notes: ${B.notes||'-'}`].join('\n');
+  return ['Flickedbychrz booking',`Name: ${B.name}`,`Contact: ${B.con}`,`Instagram: ${B.ig||'-'}`,`Photos for: ${B.mode==='ind'?'Individual':'Team ('+B.players+' players)'}`,`Order: ${P.sum}`,`Photography: ${money(P.c)}`,`Travel fee: ${travelLabel(totals().tr)}`,`Total: ${money(totals().total)}`,`Payment: ${B.pay||'-'}`,`Sport: ${B.sport}`,`Date: ${fmtDate(B.date)}`,`Team: ${B.team||'-'}`,`Where: ${B.where||'-'}`,`Coverage: ${B.cov}`,`Notes: ${B.notes||'-'}`].join('\n');
 }
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(_){return false;}}
 $('#wiz').addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
-  if(t.matches('[data-next]')){if(valid(step))go(step+1);return;}
+  if(t.matches('[data-next]')){if(step===2){nextFromGame(t);return;}if(valid(step))go(step+1);return;}
   if(t.matches('[data-back]')){go(step-1,true);return;}
   if(t.dataset.edit!==undefined){go(+t.dataset.edit,true);return;}
   if(t.dataset.mode){B.mode=t.dataset.mode;$('#err0').textContent='';paint();return;}
@@ -934,8 +1059,10 @@ $('#tPlayers').addEventListener('input',e=>{B.players=+e.target.value;paint();})
 let sending=false;
 $('#bookIt').addEventListener('click',async()=>{
   if(sending)return;
-  const P=price(),bt=$('#bookIt');
-  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(P.c)}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(P.c),payment:B.pay||'-',sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
+  const bt=$('#bookIt');
+  if(T.st==='loading'){$('#err3').textContent='Still checking the travel distance. Try again in a second.';return;}
+  const X=totals(),P=X.P,tl=travelLabel(X.tr),tq=X.tr.kind==='quote'?' + travel quote':X.tr.kind==='tbc'?' + travel TBC':'';
+  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(X.total)}${tq}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(X.total)+tq,photo_price:money(P.c),travel_fee:tl,distance:(T.st==='ok'||T.st==='quote')?milesTxt(T.miles)+' from Nutley, NJ':'-',payment:B.pay||'-',sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
   sending=true;bt.textContent='Sending…';bt.disabled=true;$('#err3').textContent='';
   let sent=false;
   try{
