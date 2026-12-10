@@ -7,7 +7,9 @@
 <meta name="description" content="Soccer and baseball game-day photography by Flickedbychrz. See the work, check prices and book a shoot.">
 <meta property="og:title" content="Flickedbychrz">
 <meta property="og:description" content="Learned first, won later. Soccer and baseball photography. Book a shoot.">
-<meta property="og:image" content="photos/p18.jpg">
+<meta property="og:image" content="https://flickedbychrz.netlify.app/photos/p18.jpg">
+<meta property="og:url" content="https://flickedbychrz.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +48,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
-<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><input name="payment"><input name="photo_price"><input name="travel_fee"><input name="distance"><textarea name="notes"></textarea><input name="bot-field"></form>
+<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject"><input name="name"><input name="contact"><input name="instagram"><input name="photos_for"><input name="order"><input name="price"><input name="sport"><input name="date"><input name="team"><input name="location"><input name="coverage"><input name="payment"><input name="photo_choice"><input name="photo_price"><input name="travel_fee"><input name="distance"><textarea name="notes"></textarea><input name="bot-field"></form>
 
 <style>
 .nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.92);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
@@ -67,13 +69,14 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#how">How it works</a></li>
     <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#about">About</a></li>
   </ul>
   <a href="#contact" class="book">Book a shoot</a>
 </div></nav>
 
 <style>
-.intro{position:relative;height:calc(100svh + 230vh);background:#000;color:#fff}
+.intro{position:relative;height:calc(100svh + 130vh);background:#000;color:#fff}
 .intro.still{height:100svh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
 .lens{position:absolute;inset:0;clip-path:ellipse(0 0 at 50% 50%)}
@@ -167,6 +170,18 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   <div class="cats" id="cats" role="group" aria-label="Choose a sport"></div>
 </div></section>
 
+<style>
+.teams{padding-top:0}
+.teams h2{font-size:clamp(22px,2.8vw,30px)}
+.teams ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.teams li{border:1px solid var(--rule);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px;background:var(--bg)}
+.teams li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:1px}
+</style>
+<section class="band teams" id="teams"><div class="wrap">
+  <h2>Teams Chris has shot<span class="pd">.</span></h2>
+  <ul><li>Nutley High School Varsity Soccer</li><li>Becton Regional JV Soccer 2025–26</li><li>The Football Academy NJ</li><li>Seton Hall Prep Freshman Baseball 2025–26</li><li>Don Bosco Freshman Baseball 2025–26</li><li>TSF Academy</li><li>Kearny Thistle United</li><li>World Class FC</li></ul>
+</div></section>
+
 
 
 <style>
@@ -185,9 +200,9 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 <section class="band how" id="how"><div class="wrap">
   <h2>How it works<span class="pd">.</span></h2>
   <div class="steps">
-    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Pick your game</h3><p>Choose a package below or build your own team package, then send me the date.</p><a class="btn step-book" href="#contact">Book now</a></div>
-    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>I shoot from the sideline</h3><p>Warmups, big plays, celebrations and the walk off the field. The moments players want to keep.</p></div>
-    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/><path d="M9 9l2 2 4-4"/></svg></div><h3>You get photos to post</h3><p>Edited the way I'd want my own photos to look, ready for Instagram, TikTok and the group chat.</p></div>
+    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Pick your game</h3><p>Choose a package below or build your own team package, then send Chris the date.</p><a class="btn step-book" href="#contact">Book now</a></div>
+    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>Chris shoots from the sideline</h3><p>Warmups, big plays, celebrations and the walk off the field. The moments players want to keep.</p></div>
+    <div class="step3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/><path d="M9 9l2 2 4-4"/></svg></div><h3>You get photos to post</h3><p>Edited the way Chris would want his own photos to look, ready for Instagram, TikTok and the group chat.</p></div>
   </div>
 </div></section>
 
@@ -216,17 +231,18 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 <section class="band" id="pricing"><div class="wrap">
   <h2>Pricing<span class="pd">.</span></h2>
-  <p style="font-size:17px;margin:8px 0 0">Every photo is $0.85. Buy a few, grab a team package, or build your own below.</p>
+  <p style="font-size:17px;margin:8px 0 0">Every photo is $0.85, with a $10 minimum order. Grab a few, pick a team package, or build a custom team order when you book.</p>
 
   <div class="sub">
-    <div class="subhead"><h3>Individual photos</h3><p>$0.85 each</p></div>
+    <div class="subhead"><h3>Individual photos</h3><p>$0.85 each · $10 minimum</p></div>
     <div class="ind" id="ind"></div>
   </div>
 
   <div class="sub">
     <div class="subhead"><h3>Team packages</h3><p>Per-player prices based on a team of 15</p></div>
     <div class="plans" id="plans"></div>
-    <p class="fine">Team photos are shared across the whole team, not guaranteed equally to each player. Per-player amounts are estimates, rounded to the nearest cent.</p>
+    <p class="fine">Team photos are shared across the whole team, not guaranteed equally to each player. Per-player amounts are estimates, rounded to the nearest cent. Need more photos than a package? Build a custom team order at $0.85 a photo when you book.</p>
+    <p class="fine">Want to pick your own photos instead of Chris choosing the best ones? Add it for $3 when you book.</p>
   </div>
 
   <div class="sub">
@@ -243,80 +259,23 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 
 </div></section>
 
+
+
 <style>
-.calc{background:var(--soft)}
-.calc-box{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
-.ctl{display:flex;flex-direction:column;gap:28px}
-.ctl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
-.ctl-h label,.ctl-h span{font-weight:600;font-size:17px}
-.ctl-h output{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:26px;line-height:1}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--ink) var(--p,40%),var(--rule) var(--p,40%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--rule)}
-input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);margin-top:-11px}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
-.range-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.chips button,.seg button{min-height:44px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-weight:600}
-.chips button:hover,.seg button:hover{border-color:var(--ink)}
-.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.step{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:var(--mute)}
-.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);font-size:22px;line-height:1;cursor:pointer}
-.step button:hover{border-color:var(--ink)}
-.step input{width:4.5em;min-height:44px;text-align:center;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-weight:600}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg-note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.res{background:var(--ink);color:var(--bg);padding:24px;position:sticky;top:84px}
-.res small{font-size:15px;opacity:.75}
-.big{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(38px,5vw,56px);line-height:1;letter-spacing:-.03em;color:var(--acc);margin:4px 0 16px;white-space:nowrap}
-.res dl{margin:0 0 18px}
-.res dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
-.res dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.res .sum{font-size:14px;opacity:.8;margin:0 0 16px}
-.res .btn{width:100%;margin-top:8px}
-.res .go{background:var(--acc);border-color:var(--acc);color:#fff}
-.res .go:hover{background:var(--bg);border-color:var(--bg);color:var(--ink)}
-.res .rs{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
-.res .rs:hover{background:var(--bg);color:var(--ink)}
-@media(max-width:800px){.calc-box{grid-template-columns:1fr}.res{position:static}}
-@media(max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-child{border-top:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;font-weight:600;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Unbounded,"Arial Black",sans-serif;font-size:20px;color:var(--acc);transition:transform .25s ease;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--mute);max-width:60ch}
+.faq summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.faq .wrap{grid-template-columns:1fr}}
 </style>
-<section class="band calc" id="calculator"><div class="wrap">
-  <h2>Build your team package<span class="pd">.</span></h2>
-  <p style="font-size:17px;margin:8px 0 0">Pick your team size and how many photos each player wants. The price updates as you go.</p>
-  <div class="calc-box">
-    <div class="ctl">
-      <div>
-        <div class="ctl-h"><label for="kPlayers">Number of players</label><output id="oPlayers" for="kPlayers">15</output></div>
-        <input type="range" id="kPlayers" min="5" max="30" step="1" value="15">
-        <div class="range-ends"><span>5 players</span><span>30 players</span></div>
-      </div>
-      <div>
-        <div class="ctl-h"><span id="ppLbl">Photos per player</span><output id="oPer">5</output></div>
-        <div class="chips" id="chips" role="group" aria-labelledby="ppLbl"></div>
-        <div class="step"><button type="button" id="minus" aria-label="One fewer photo per player">−</button><input id="kPer" type="number" inputmode="numeric" min="1" max="100" value="5" aria-label="Photos per player"><button type="button" id="plus" aria-label="One more photo per player">+</button><span>or set your own</span></div>
-      </div>
-      <div>
-        <div class="ctl-h"><span id="covLbl">Coverage</span></div>
-        <div class="seg" id="seg" role="group" aria-labelledby="covLbl"></div>
-        <p class="seg-note">Coverage helps me plan the shoot. It doesn't change the per-photo price.</p>
-      </div>
-    </div>
-    <div class="res" aria-live="polite">
-      <small>Estimated team price</small>
-      <div class="big" id="rTotal">$63.75</div>
-      <dl>
-        <div><dt>Total photos</dt><dd id="rPhotos">75</dd></div>
-        <div><dt>Cost per player</dt><dd id="rPer">$4.25</dd></div>
-        <div><dt>Price per photo</dt><dd>$0.85</dd></div>
-        <div><dt>Coverage</dt><dd id="rCov">One game</dd></div>
-      </dl>
-      <p class="sum">This is an estimate. Final pricing may depend on availability, editing time and the coverage you request. Nothing is charged here.</p>
-      <button type="button" class="btn go" id="reqCalc">Request this package</button>
-      <button type="button" class="btn rs" id="reset">Reset calculator</button>
-    </div>
-  </div>
+<section class="band faq" id="faq"><div class="wrap">
+  <div><h2>Questions<span class="pd">.</span></h2><p style="color:var(--mute);margin:10px 0 0">Still wondering something? <a href="https://ig.me/m/flickedbychrz" style="color:var(--acc);font-weight:600">Message Chris on Instagram</a>.</p></div>
+  <div><details><summary>How do I get my photos?</summary><p>Chris sends your edited photos by Google Drive link or Instagram DM, whichever you prefer.</p></details><details><summary>How long does it take?</summary><p>Your edited photos arrive within a week after the game.</p></details><details><summary>Do I get to pick my photos?</summary><p>Chris picks the best shots for you. Want to choose your own from a preview instead? Add it for $3 when you book.</p></details><details><summary>What if the game gets rained out or cancelled?</summary><p>Your choice: reschedule to another game, or get a full refund.</p></details><details><summary>When and how do I pay?</summary><p>Most people pay at the game or after they get their photos. Venmo (@Christopher-Cherisier), Apple Pay or cash. Nothing is charged on this site.</p></details><details><summary>Is there a minimum order?</summary><p>Yes. Orders start at $10, which is 12 photos.</p></details><details><summary>Is there a travel fee?</summary><p>Free within 15 miles of Nutley, NJ. Farther games are $5 to $15 based on driving distance, and over 50 miles gets a custom quote. It's worked out automatically when you book.</p></details><details><summary>How do team photos work?</summary><p>Team packages give a set number of photos shared across the whole team. They aren't split evenly per player. Need more? Build a custom team order at $0.85 a photo.</p></details></div>
 </div></section>
 
 <style>
@@ -380,7 +339,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .opts.pay{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opts.pay .opt{padding:14px 12px;text-align:center;justify-items:center}
 .opts.pay .opt b{font-size:14px}
-.opts.pay .opt span{font-size:13px}
+.opts.pay .opt span{font-size:12.5px;overflow-wrap:anywhere}
+.vnote{margin:-6px 0 0;font-size:14px;color:rgba(255,255,255,.8)}
+.vnote[hidden]{display:none}
+.vnote b{color:#fff;overflow-wrap:anywhere}
+.cnote{margin:0;font-size:14px;color:rgba(255,255,255,.65)}
+.tip{border:1px dashed rgba(255,74,28,.6);border-radius:12px;padding:10px 12px;font-size:14px;color:rgba(255,255,255,.85);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.tip[hidden]{display:none}
+.tip button{all:unset;cursor:pointer;color:var(--acc);font-weight:700;font-size:14px}
+.tip button:hover{text-decoration:underline}
+#pickOpts button{min-width:0}
 .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pk .opt{padding:14px}
 .pk .opt b{font-size:15px}
@@ -448,6 +416,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .ok h3{font-size:clamp(26px,4vw,38px)}
 .ok h3 span{color:var(--acc)}
 .ok .big1{font-size:19px;font-weight:600;margin:0}
+.ok .last[hidden]{display:none}
 .ok .last{background:#0f0f0f;border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;max-width:30em;font-size:15px;color:rgba(255,255,255,.85);margin:0}
 .ok .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
@@ -484,7 +453,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <div class="pane" data-step="1">
       <div id="indBox">
         <h3>How many photos<span class="pd">?</span></h3>
-        <p class="sub2">$0.85 a photo.</p>
+        <p class="sub2">$0.85 a photo. Smallest order is 12 photos ($10.20).</p>
         <div style="display:grid;gap:14px;margin-top:16px">
           <div class="chipz" id="indChips"></div>
           <div class="stp"><button type="button" id="indMinus" aria-label="One fewer photo">−</button><input id="indN" type="number" inputmode="numeric" min="1" max="200" aria-label="Number of photos"><button type="button" id="indPlus" aria-label="One more photo">+</button><span>or any number</span></div>
@@ -497,6 +466,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <input type="range" id="tPlayers" min="5" max="30" step="1" value="15"><div class="ends"><span>5</span><span>30</span></div></div>
           <div class="chipz" id="tKind" role="group" aria-label="Custom or package"><button type="button" data-k="custom">Custom</button><button type="button" data-k="pkg">Team package</button></div>
           <div id="tCustom" style="display:grid;gap:12px">
+            <p class="cnote">Custom orders are $0.85 a photo. They're for when you want more photos than a package gives you.</p>
+            <div class="tip" id="pkgTip" hidden></div>
             <div class="row2"><span class="lbl">Photos per player</span><output id="tPerO">5</output></div>
             <div class="chipz" id="tChips"></div>
             <div class="stp"><button type="button" id="tMinus" aria-label="One fewer photo per player">−</button><input id="tPer" type="number" inputmode="numeric" min="1" max="100" aria-label="Photos per player"><button type="button" id="tPlus" aria-label="One more photo per player">+</button><span>or any number</span></div>
@@ -505,12 +476,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         </div>
       </div>
       <div class="tot" aria-live="polite"><small id="totLbl">Your price</small><div class="amt" id="totAmt">$0.00</div><div class="det" id="totDet"></div></div>
+      <span class="lbl" id="pickLbl">Who picks the photos?</span>
+      <div class="chipz" id="pickOpts" role="group" aria-labelledby="pickLbl"><button type="button" data-pick="chris">Chris picks the best (included)</button><button type="button" data-pick="own">I'll choose my own (+$3)</button></div>
       <span class="lbl" id="payLbl">How will you pay?</span>
       <div class="opts pay" id="payOpts" role="group" aria-labelledby="payLbl">
         <button type="button" class="opt" data-pay="Venmo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9.5c.4-1 1.2-1.5 2-1.5 1.2 0 2 .8 2 1.8 0 2.2-4 2.4-4 5.2h4M12 18h.01"/></svg><b>Venmo</b><span>Send to Chris</span></button>
         <button type="button" class="opt" data-pay="Apple Pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M19 9a5 5 0 0 1 0 6M21.5 7a8 8 0 0 1 0 10"/></svg><b>Apple Pay</b><span>Tap to pay</span></button>
         <button type="button" class="opt" data-pay="Cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg><b>Cash</b><span>At the game</span></button>
       </div>
+      <p class="vnote" id="venmoNote" hidden>Venmo: <b>@Christopher-Cherisier</b></p>
       <p class="fine2">You pay after Chris confirms your booking. Nothing is charged on this site. Any travel fee is added after you enter the game location.</p>
       <p class="err2" id="err1" role="alert"></p>
       <div class="nav2"><button type="button" class="btn ghost" data-back>Back</button><button type="button" class="btn" data-next>Next</button></div>
@@ -555,6 +529,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <h3>Thank you, <span id="okName">you</span>!</h3>
       <p class="big1">Chris will get back to you shortly.</p>
       <p class="last" id="okLast">Your booking was sent. Keep an eye on your messages: Chris will reply using the contact you gave.</p>
+      <p class="last" id="okVenmo" hidden>Paying with Venmo? Send it to <b>@Christopher-Cherisier</b> after Chris confirms.</p>
       <div class="row"><a class="btn ghost" id="okIg" href="https://ig.me/m/flickedbychrz">Follow up on Instagram</a></div>
       <button type="button" class="btn ghost" id="okNew">Start a new booking</button>
     </div>
@@ -651,11 +626,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <button class="wx" id="wx" aria-label="Close">×</button>
     <div class="wball"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="bgW" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff9a4d"/><stop offset=".6" stop-color="#ff5a1c"/><stop offset="1" stop-color="#b83a0e"/></radialGradient></defs><ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#000" opacity=".45"/><circle cx="50" cy="48" r="44" fill="url(#bgW)"/><g fill="none" stroke="#2a1206" stroke-width="2.6"><path d="M6 48h88"/><path d="M50 4v88"/><path d="M18 17c14 10 14 52 0 62"/><path d="M82 17c-14 10-14 52 0 62"/></g></svg></div>
     <p class="wkick">Basketball surprise</p>
-    <h3 id="winT">You won a free shoot!</h3>
-    <p class="wsub">Send a screenshot of this to <b>@flickedbychrz</b> on Instagram for a free shoot.</p>
+    <h3 id="winT">Free shoot up for grabs!</h3>
+    <p class="wsub">The <b>first person</b> to DM a screenshot of this to <b>@flickedbychrz</b> on Instagram wins a free basketball shoot.</p>
     <div class="wcode"><span>Your code</span><b id="wcode">FBC</b><span id="wdate"></span></div>
     <a class="btn" href="https://ig.me/m/flickedbychrz">Open Instagram</a>
-    <p class="wfine">First come, first served. One free basketball shoot.</p>
+    <p class="wfine">Only one winner. If it's already been claimed, Chris will let you know.</p>
   </div>
 </div>
 <canvas id="conf" aria-hidden="true"></canvas>
@@ -793,7 +768,7 @@ const CATS=[
 ];
 $('#cats').innerHTML=CATS.map(c=>c.soon
   ?`<button type="button" class="cat soon" data-s="${c.s}"><span class="badge">Tap me</span>${BALLSVG}<b>${c.s}</b><span>Coming soon</span></button>`
-  :`<button type="button" class="cat" data-s="${c.s}" aria-label="View ${c.n} ${c.s.toLowerCase()} photos"><img src="photos/${c.img}.jpg" alt="" loading="lazy"><b>${c.s}</b><span class="go">${c.n} photos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('');
+  :`<button type="button" class="cat" data-s="${c.s}" aria-label="View ${c.n} ${c.s.toLowerCase()} photos"><img src="photos/${c.img}.jpg" alt="" loading="lazy"><b>${c.s}</b><span class="go">View photos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('');
 reveal('#cats .cat');
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;if(b.dataset.s==='Basketball'){openWin();return;}cur=b.dataset.s;view=PHOTOS.filter(p=>p.s===cur);openLb(0);});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
@@ -839,55 +814,35 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!win.hidden){closeW
 
 const RATE=85;
 const money=c=>'$'+(c/100).toFixed(2);
-const IND=[1,3,5,10,15,20,30];
-$('#ind').innerHTML=IND.map(n=>`<div><b>${money(n*RATE)}</b><span>${n} photo${n>1?'s':''}</span></div>`).join('');
+const IND=[12,15,20,30,50];
+$('#ind').innerHTML=IND.map(n=>`<div><b>${money(n*RATE)}</b><span>${n} photos${n===12?' (smallest order)':''}</span></div>`).join('');
 const PLANS=[
   {n:'Small Team',p:25,ph:40},
-  {n:'Standard Team',p:40,ph:75,feat:1},
+  {n:'Standard Team',p:40,ph:75},
   {n:'Full Team',p:60,ph:120},
   {n:'Season Collection',p:100,ph:200,season:1}
 ];
-$('#plans').innerHTML=PLANS.map(p=>`<div class="plan${p.feat?' feat':''}">${p.feat?'<span class="flag">Popular pick</span>':''}<h4>${p.n}</h4><div class="price">$${p.p}</div><dl><div><dt>Photos included</dt><dd>up to ${p.ph}${p.season?' across the season':''}</dd></div><div><dt>Per player (15)</dt><dd>${money(Math.round(p.p*100/15))}</dd></div></dl><a class="btn${p.feat?'':' ghost'}" href="#contact" data-pkg="${p.n}">Book ${p.n}</a></div>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>`<div class="plan"><h4>${p.n}</h4><div class="price">$${p.p}</div><dl><div><dt>Photos included</dt><dd>up to ${p.ph}${p.season?' across the season':''}</dd></div><div><dt>Per player (15)</dt><dd>${money(Math.round(p.p*100/15))}</dd></div></dl><a class="btn ghost" href="#contact" data-pkg="${p.n}">Book ${p.n}</a></div>`).join('');
 
-const SUG=[3,5,10,15,20,30],COV=['One game','Multiple games','Full season'];
-const DEF={players:15,per:5,cov:0};
-let C={...DEF};
-$('#chips').innerHTML=SUG.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
-$('#seg').innerHTML=COV.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('');
-function calc(){
-  const photos=C.players*C.per,total=photos*RATE;
-  $('#kPlayers').value=C.players;$('#oPlayers').textContent=C.players;
-  $('#kPlayers').style.setProperty('--p',((C.players-5)/25*100)+'%');
-  $('#kPer').value=C.per;$('#oPer').textContent=C.per;
-  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===C.per));
-  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===C.cov));
-  $('#rTotal').textContent=money(total);
-  $('#rPhotos').textContent=photos;
-  $('#rPer').textContent=money(Math.round(total/C.players));
-  $('#rCov').textContent=COV[C.cov];
-}
-const setPer=v=>{v=Math.round(+v);if(!isFinite(v))return;C.per=Math.min(100,Math.max(1,v));calc();};
-$('#kPlayers').addEventListener('input',e=>{C.players=+e.target.value;calc();});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPer(b.dataset.n);});
-$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){C.cov=+b.dataset.i;calc();}});
-$('#minus').onclick=()=>setPer(C.per-1);
-$('#plus').onclick=()=>setPer(C.per+1);
-$('#kPer').addEventListener('change',e=>setPer(e.target.value));
-$('#reset').onclick=()=>{C={...DEF};calc();};
-calc();
 
 /* ---------- booking wizard ---------- */
-const BK_DEF={name:'',con:'',ig:'',mode:'',indN:5,coll:null,players:15,kind:'custom',per:5,pkg:null,sport:'Soccer',date:'',team:'',where:'',cov:'One game',notes:'',pay:''};
+const BK_DEF={pick:'chris',name:'',con:'',ig:'',mode:'',indN:12,coll:null,players:15,kind:'custom',per:5,pkg:null,sport:'Soccer',date:'',team:'',where:'',cov:'One game',notes:'',pay:''};
 let B={...BK_DEF},step=0;
 try{const sv=JSON.parse(localStorage.getItem('fbc-booking')||'null');if(sv&&typeof sv==='object')B={...BK_DEF,...sv};}catch(_){}
 B.coll=null;
 const saveB=()=>{try{localStorage.setItem('fbc-booking',JSON.stringify(B));}catch(_){}};
 const panes=[...document.querySelectorAll('#wiz .pane')],progLis=[...document.querySelectorAll('#prog li')];
-const IND_SUG=[1,3,5,10,15,20,30],T_SUG=[3,5,10,15,20,30];
+const IND_SUG=[12,15,20,30,50],T_SUG=[3,5,10,15,20,30];
 $('#indChips').innerHTML=IND_SUG.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
 $('#tChips').innerHTML=T_SUG.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
 $('#tPkg').innerHTML=PLANS.map((p,i)=>`<button type="button" class="opt" data-i="${i}"><b>${p.n}</b><i>$${p.p}</i><span>Up to ${p.ph} photos</span></button>`).join('');
 function price(){
+  const P=basePrice(),own=B.pick==='own'&&P.c>0;
+  return {...P,base:P.c,c:P.c+(own?300:0),det:P.det+(own?' · +$3 to choose your own photos':''),sum:P.sum+(own?' + choose own photos ($3)':'')};
+}
+const MIN_C=1000;
+function bestPkgFor(photos,c){let best=null;PLANS.forEach((p,i)=>{if(p.ph>=photos&&p.p*100<c&&(!best||p.p<best.p.p))best={p,i};});return best;}
+function basePrice(){
   if(B.mode==='ind'){
     return {c:B.indN*RATE,lbl:B.indN+' photo'+(B.indN>1?'s':''),det:`${B.indN} photo${B.indN>1?'s':''} × $0.85`,sum:`${B.indN} individual photo${B.indN>1?'s':''}`};
   }
@@ -913,6 +868,11 @@ function paint(){
   $('#bSport').value=B.sport;$('#bDate').value=B.date;$('#bTeam').value=B.team;$('#bWhere').value=B.where;$('#bNotes').value=B.notes;
   document.querySelectorAll('#payOpts .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pay===B.pay));
   document.querySelectorAll('#bCov button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===B.cov));
+  $('#venmoNote').hidden=B.pay!=='Venmo';
+  if(basePrice().c>=MIN_C&&/smallest order/.test($('#err1').textContent))$('#err1').textContent='';
+  document.querySelectorAll('#pickOpts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===B.pick));
+  const tipEl=$('#pkgTip');
+  if(B.mode==='team'&&B.kind==='custom'){const ph=B.players*B.per,bp=bestPkgFor(ph,ph*RATE);if(bp){tipEl.hidden=false;tipEl.innerHTML=`<span>Better deal: <b>${bp.p.n}</b> gives up to ${bp.p.ph} photos for $${bp.p.p}.</span><button type="button" data-usepkg="${bp.i}">Switch to it</button>`;}else tipEl.hidden=true;}else tipEl.hidden=true;
   const P=price();
   $('#totLbl').textContent=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a package':'Your price';
   $('#totAmt').textContent=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'—':money(P.c);
@@ -938,7 +898,8 @@ function valid(n){
     $('#err0').textContent=m;saveB();return !m;
   }
   if(n===1){
-    const m=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a team package, or switch to Custom.':(!B.pay?'Pick how you\'ll pay: Venmo, Apple Pay or Cash.':'');
+    const bp=basePrice();
+    const m=B.mode==='team'&&B.kind==='pkg'&&B.pkg===null?'Pick a team package, or switch to Custom.':(bp.c<MIN_C?'The smallest order is $10. Add a few more photos (12 photos is $10.20).':(!B.pay?'Pick how you\'ll pay: Venmo, Apple Pay or Cash.':''));
     $('#err1').textContent=m;return !m;
   }
   if(n===2){B.date=$('#bDate').value;B.team=$('#bTeam').value.trim();B.where=$('#bWhere').value.replace(/\s+/g,' ').trim();B.notes=$('#bNotes').value.trim();B.sport=$('#bSport').value;saveB();}
@@ -1019,7 +980,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmtDate=d=>{if(!d)return 'Not set yet';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});};
 function review(){
   const P=price();
-  const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Payment',B.pay||'—',1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
+  const rows=[['Name',B.name,0],['Contact',B.con,0],['Instagram',B.ig||'—',0],['Photos for',B.mode==='ind'?'Individual':'Team'+(B.mode==='team'?` (${B.players} players)`:''),0],['Order',P.sum,1],['Photo picks',B.pick==='own'?'Customer chooses (+$3)':'Chris picks the best',1],['Payment',B.pay||'—',1],['Sport',B.sport,2],['Date',fmtDate(B.date),2],['Team',B.team||'—',2],['Where',B.where||'—',2],['Coverage',B.cov,2],['Notes',B.notes||'—',2]];
   $('#rev').innerHTML=rows.map(([k,v,st])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd><button type="button" data-edit="${st}">Edit</button></div>`).join('');
   const X=totals(),known=T.st==='ok'||T.st==='quote';
   $('#revDist').hidden=!known;$('#revMiles').textContent=known?milesTxt(T.miles):'';
@@ -1047,6 +1008,8 @@ $('#wiz').addEventListener('click',e=>{
   if(t.closest('#tKind')){B.kind=t.dataset.k;$('#err1').textContent='';paint();return;}
   if(t.closest('#tChips')){B.per=+t.dataset.n;paint();return;}
   if(t.closest('#tPkg')){B.pkg=+t.dataset.i;$('#err1').textContent='';paint();return;}
+  if(t.dataset.pick){B.pick=t.dataset.pick;paint();return;}
+  if(t.dataset.usepkg!==undefined){B.kind='pkg';B.pkg=+t.dataset.usepkg;$('#err1').textContent='';paint();return;}
   if(t.dataset.pay){B.pay=t.dataset.pay;$('#err1').textContent='';paint();return;}
   if(t.closest('#bCov')){B.cov=t.dataset.c;paint();return;}
   if(t.id==='indMinus'){B.indN=Math.max(1,B.indN-1);B.coll=null;paint();return;}
@@ -1064,7 +1027,7 @@ $('#bookIt').addEventListener('click',async()=>{
   const bt=$('#bookIt');
   if(T.st==='loading'){$('#err3').textContent='Still checking the travel distance. Try again in a second.';return;}
   const X=totals(),P=X.P,tl=travelLabel(X.tr),tq=X.tr.kind==='quote'?' + travel quote':X.tr.kind==='tbc'?' + travel TBC':'';
-  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(X.total)}${tq}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(X.total)+tq,photo_price:money(P.c),travel_fee:tl,distance:(T.st==='ok'||T.st==='quote')?milesTxt(T.miles)+' from Nutley, NJ':'-',payment:B.pay||'-',sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
+  const data={'form-name':'booking',subject:`New booking: ${B.name} - ${money(X.total)}${tq}`,name:B.name,contact:B.con,instagram:B.ig||'-',photos_for:B.mode==='ind'?'Individual':`Team (${B.players} players)`,order:P.sum,price:money(X.total)+tq,photo_price:money(P.c),travel_fee:tl,distance:(T.st==='ok'||T.st==='quote')?milesTxt(T.miles)+' from Nutley, NJ':'-',photo_choice:B.pick==='own'?'Customer chooses own (+$3)':'Chris picks the best',payment:B.pay||'-',sport:B.sport,date:fmtDate(B.date),team:B.team||'-',location:B.where||'-',coverage:B.cov,notes:B.notes||'-','bot-field':''};
   sending=true;bt.textContent='Sending…';bt.disabled=true;$('#err3').textContent='';
   let sent=false;
   try{
@@ -1080,6 +1043,7 @@ $('#bookIt').addEventListener('click',async()=>{
   panes.forEach(p=>p.classList.remove('cur'));
   progLis.forEach(l=>l.classList.add('on'));
   $('#okName').textContent=B.name.split(' ')[0]||'you';
+  $('#okVenmo').hidden=B.pay!=='Venmo';
   const ok=$('#ok');ok.classList.remove('cur');void ok.offsetWidth;ok.classList.add('cur');
   buzz();
   if(!RM)setTimeout(()=>confetti(true),2050);
@@ -1093,11 +1057,10 @@ function buzz(){
 $('#okNew').addEventListener('click',()=>{B={...BK_DEF};saveB();paint();go(0,true);});
 function prefill(o){Object.assign(B,o);paint();go(0);$('#contact').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('#bName').focus({preventScroll:true}),600);}
 $('#plans').addEventListener('click',e=>{const a=e.target.closest('[data-pkg]');if(!a)return;e.preventDefault();prefill({mode:'team',kind:'pkg',pkg:PLANS.findIndex(p=>p.n===a.dataset.pkg)});});
-$('#reqCalc').onclick=()=>prefill({mode:'team',kind:'custom',players:C.players,per:C.per,cov:COV[C.cov]});
 paint();
 
 $('#yr').textContent=new Date().getFullYear();
-reveal('.band h2, .portrait, .about p, .step3, .ind div, .plan, .calc-box, .wiz, .fmark');
+reveal('.band h2, .portrait, .about p, .step3, .ind div, .plan, .teams li, .faq details, .wiz, .fmark');
 setTimeout(()=>document.querySelectorAll('.r:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),1500);
 }
 </script>
